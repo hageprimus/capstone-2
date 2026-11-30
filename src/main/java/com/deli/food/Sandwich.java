@@ -2,7 +2,6 @@ package com.deli.food;
 
 import java.math.BigDecimal;
 import java.util.HashMap;
-import java.util.InputMismatchException;
 import java.util.Map;
 
 public class Sandwich implements Item {
@@ -16,12 +15,14 @@ public class Sandwich implements Item {
     private boolean extraMeat;
     private boolean extraCheese;
 
+    //TODO: make this not public or move it
+    public static final String[] BREAD_LIST = {"white", "wheat", "rye", "wrap"};
     private static final String[] MEAT_LIST = {"steak", "ham", "salami", "beef", "chicken", "bacon"};
-    private static final String[] CHEESE_LIST = {"american, provolone, cheddar, swiss"};
-    private static final String[] TOPPING_LIST = {"lettuce", "peppers", "onions", "tomatoes", "jalapenos", "cucumbers", "pickles", "guacamole", "mushrooms"};
-    private static final String[] SAUCE_LIST = {"mayonnaise", "mustard", "ketchup", "italian", "thousand", "vinaigrette"};
+    private static final String[] CHEESE_LIST = {"american", "provolone", "cheddar", "swiss"};
+    private static final String[] TOPPING_LIST = {"lettuce", "pepper", "onion", "tomato", "jalapeno", "cucumber", "pickle", "guacamole", "mushroom"};
+    private static final String[] SAUCE_LIST = {"mayo", "mustard", "ketchup", "italian", "thousand", "vinaigrette"};
 
-    private static enum SANDWICH_PRICE {
+    private static enum Prices {
         SMALL(5.50, 1.00, 0.50, 0.75, 0.30),
         MEDIUM(7.00, 2.00, 1.00, 1.50, 0.60),
         LARGE(8.50, 3.00, 1.50, 2.25, 0.90);
@@ -32,7 +33,7 @@ public class Sandwich implements Item {
         private final double cheese;
         private final double extraCheese;
 
-        SANDWICH_PRICE(double base, double meat, double extraMeat, double cheese, double extraCheese) {
+        Prices(double base, double meat, double extraMeat, double cheese, double extraCheese) {
             this.base = base;
             this.meat = meat;
             this.extraMeat = extraMeat;
@@ -170,7 +171,7 @@ public class Sandwich implements Item {
     public BigDecimal getPrice() {
         BigDecimal finalPrice = BigDecimal.ZERO;
         try {
-            SANDWICH_PRICE value = SANDWICH_PRICE.valueOf(getSize().toUpperCase());
+            Prices value = Prices.valueOf(getSize().toUpperCase());
             finalPrice = BigDecimal.valueOf(value.getBase());
             for (String meat : meats.keySet()) {
                 if (meats.get(meat)) finalPrice = finalPrice.add(BigDecimal.valueOf(value.getMeat()));
@@ -205,7 +206,7 @@ public class Sandwich implements Item {
 
     private void flagOutputIterator(StringBuilder output, Map<String, Boolean> items, String[] itemList) {
         for (String item : items.keySet()) {
-            if (items.get(item)) output.append(item).append(item.equals(itemList[itemList.length - 1]) ? "|" : ",");
+            output.append(items.get(item)).append(item.equals(itemList[itemList.length - 1]) ? "|" : ",");
         }
     }
 

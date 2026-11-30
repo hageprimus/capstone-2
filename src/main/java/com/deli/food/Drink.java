@@ -4,14 +4,14 @@ import java.math.BigDecimal;
 import java.util.InputMismatchException;
 
 public class Drink implements Item {
-    private enum DRINK_PRICE {
+    private enum DrinkPrice {
         SMALL(2.00),
         MEDIUM(2.50),
         LARGE(3.00);
 
         private final double price;
 
-        DRINK_PRICE(double price) {
+        DrinkPrice(double price) {
             this.price = price; 
         }
 
@@ -49,7 +49,7 @@ public class Drink implements Item {
     @Override
     public BigDecimal getPrice() {
         try {
-            DRINK_PRICE value = DRINK_PRICE.valueOf(getSize().toUpperCase());
+            DrinkPrice value = DrinkPrice.valueOf(getSize().toUpperCase());
             return BigDecimal.valueOf(value.getPrice());
         } catch (IllegalArgumentException e) {
             System.out.println("Invalid size data for drink!");
