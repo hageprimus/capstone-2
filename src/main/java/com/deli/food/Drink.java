@@ -17,7 +17,7 @@ public class Drink implements Item {
         public double getPrice() {
             return price;
         }
-    };
+    }
 
     private String name;
     private String size;

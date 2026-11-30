@@ -75,17 +75,17 @@ public class Sandwich implements Item {
         this.extraCheese = false;
     }
     
-    public Sandwich(String name, String size, String bread, boolean[] meats, boolean[] cheeses, boolean[] toppings, boolean[] sauces, boolean extraMeat, boolean extraCheese) {
-        this.name = name;
-        this.size = size;
-        this.bread = bread;
-        this.meats = mapInitializer(MEAT_LIST, meats);
-        this.cheeses = mapInitializer(CHEESE_LIST, cheeses);
-        this.toppings = mapInitializer(TOPPING_LIST, toppings);
-        this.sauces = mapInitializer(SAUCE_LIST, sauces);
-        this.extraMeat = extraMeat;
-        this.extraCheese = extraCheese;
-    }
+//    public Sandwich(String name, String size, String bread, boolean[] meats, boolean[] cheeses, boolean[] toppings, boolean[] sauces, boolean extraMeat, boolean extraCheese) {
+//        this.name = name;
+//        this.size = size;
+//        this.bread = bread;
+//        this.meats = mapInitializer(MEAT_LIST, meats);
+//        this.cheeses = mapInitializer(CHEESE_LIST, cheeses);
+//        this.toppings = mapInitializer(TOPPING_LIST, toppings);
+//        this.sauces = mapInitializer(SAUCE_LIST, sauces);
+//        this.extraMeat = extraMeat;
+//        this.extraCheese = extraCheese;
+//    }
 
     private static Map<String, Boolean> mapInitializer(String[] itemList, boolean... flags) {
         Map<String, Boolean> items = new HashMap<>();

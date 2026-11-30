@@ -18,13 +18,23 @@ public class Order {
         return time;
     }
 
+    //TODO: find a better way to do this that isn't so brittle
+    public int getItemCount(String itemType) {
+        switch (itemType.toLowerCase()) {
+            case "sandwich" -> {return (int) items.stream().filter(i -> i instanceof Sandwich).count();}
+            case "side"     -> {return (int) items.stream().filter(i -> i instanceof Side).count();}
+            case "drink"    -> {return (int) items.stream().filter(i -> i instanceof Drink).count();}
+            default         -> {return 0;}
+        }
+    }
+
     public void addItem(Item i) {
         items.add(i);
     }
 
     //TODO: format order output for menu
     public void display() {
-
+        for (Item i : items) System.out.println(i.toReceipt());
     }
 
     //TODO: format order output for receipt
