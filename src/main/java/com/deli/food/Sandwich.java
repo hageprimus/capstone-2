@@ -6,12 +6,19 @@ import java.util.InputMismatchException;
 public class Sandwich implements Item {
     private String name;
     private String size;
-    private String breadType;
-    private String meatType;
-    private String cheeseType;
-    private String sauceType;
+    private String bread;
+    private boolean[] meats;
+    private boolean[] cheeses;
+    private boolean[] toppings;
+    private boolean[] sauces;
     private boolean extraMeat;
     private boolean extraCheese;
+
+    private static final String[] MEAT_LIST = {"steak", "ham", "salami", "roast beef", "chicken", "bacon"};
+    private static final String[] CHEESE_LIST = {"american, provolone, cheddar, swiss"};
+    private static final String[] TOPPING_LIST = {"lettuce", "peppers", "onions", "tomatoes", "jalapenos", "cucumbers", "pickles", "guacamole", "mushrooms"};
+    private static final String[] SAUCE_LIST = {"mayonnaise", "mustard", "ketchup", "italian", "thousand", "vinaigrette"};
+
 
     private enum SANDWICH_PRICE {
         SMALL(5.50),
@@ -28,28 +35,6 @@ public class Sandwich implements Item {
             return price;
         }
     };
-
-    public Sandwich() {
-        this.name = "";
-        this.size = "";
-        this.breadType = "";
-        this.meatType = "";
-        this.cheeseType = "";
-        this.sauceType = "";
-        this.extraMeat = false;
-        this.extraCheese = false;
-    }
-
-    public Sandwich(String name, String size, String breadType, String meatType, String cheeseType, String sauceType, boolean extraMeat, boolean extraCheese) {
-        this.name = name;
-        this.size = size;
-        this.breadType = breadType;
-        this.meatType = meatType;
-        this.cheeseType = cheeseType;
-        this.sauceType = sauceType;
-        this.extraMeat = extraMeat;
-        this.extraCheese = extraCheese;
-    }
 
     //region Getters/Setters
     public String getName() {
@@ -68,52 +53,60 @@ public class Sandwich implements Item {
         this.size = size;
     }
 
-    public String getBreadType() {
-        return breadType;
+    public String getBread() {
+        return bread;
     }
 
-    public void setBreadType(String breadType) {
-        this.breadType = breadType;
+    public void setBread(String bread) {
+        this.bread = bread;
     }
 
-    public String getMeatType() {
-        return meatType;
+    public boolean[] getMeats() {
+        return meats;
     }
 
-    public void setMeatType(String meatType) {
-        this.meatType = meatType;
+    public void setMeats(boolean[] meats) {
+        this.meats = meats;
     }
 
-    public String getCheeseType() {
-        return cheeseType;
+    public boolean[] getCheeses() {
+        return cheeses;
     }
 
-    public void setCheeseType(String cheeseType) {
-        this.cheeseType = cheeseType;
+    public void setCheeses(boolean[] cheeses) {
+        this.cheeses = cheeses;
     }
 
-    public String getSauceType() {
-        return sauceType;
+    public boolean[] getToppings() {
+        return toppings;
     }
 
-    public void setSauceType(String sauceType) {
-        this.sauceType = sauceType;
+    public void setToppings(boolean[] toppings) {
+        this.toppings = toppings;
     }
 
-    public void setExtraMeat(boolean extraMeat) {
-        this.extraMeat = extraMeat;
+    public boolean[] getSauces() {
+        return sauces;
+    }
+
+    public void setSauces(boolean[] sauces) {
+        this.sauces = sauces;
     }
 
     public boolean isExtraMeat() {
         return extraMeat;
     }
 
-    public void setExtraCheese(boolean extraCheese) {
-        this.extraCheese = extraCheese;
+    public void setExtraMeat(boolean extraMeat) {
+        this.extraMeat = extraMeat;
     }
 
     public boolean isExtraCheese() {
         return extraCheese;
+    }
+
+    public void setExtraCheese(boolean extraCheese) {
+        this.extraCheese = extraCheese;
     }
     //endregion
 
@@ -137,20 +130,17 @@ public class Sandwich implements Item {
 
     @Override
     public String toString() {
-        return "Sandwich{" +
-                "name='" + name + '\'' +
-                ", size='" + size + '\'' +
-                ", breadType='" + breadType + '\'' +
-                ", meatType='" + meatType + '\'' +
-                ", cheeseType='" + cheeseType + '\'' +
-                ", sauceType='" + sauceType + '\'' +
-                ", extraMeat=" + extraMeat +
-                ", extraCheese=" + extraCheese +
-                '}';
+//        return String.format("%s|%s|%s|%s|%s|%s|%s|%b|%b",
+//                getClass().getSimpleName(), getName(), getSize(), getBreadType(),
+//                getMeatType(), getCheeseType(), getSauceType(), isExtraMeat(), isExtraCheese());
     }
 
     @Override
     public String toReceipt() {
-        return "";
+//        String format = """
+//                %s
+//                    Meat:
+//                """
+//        return
     }
 }

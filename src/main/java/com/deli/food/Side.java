@@ -27,16 +27,16 @@ public abstract class Side implements Item {
 
     @Override
     public BigDecimal getPrice() {
-        return BigDecimal.ZERO;
+        return price;
     }
 
     @Override
     public String toString() {
-        return String.format("%s|%s|%.2f", this.getClass().getSimpleName(), name, price);
+        return String.format("%s|%s|%.2f", getClass().getSimpleName(), getName(), getPrice());
     }
 
     @Override
     public String toReceipt() {
-        return String.format("%s: $%.2f", name, price);
+        return String.format("%s: $%.2f", getName(), getPrice());
     }
 }

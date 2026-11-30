@@ -63,4 +63,14 @@ public class Drink implements Item {
             }
         }
     }
+
+    @Override
+    public String toString() {
+        return String.format("%s|%s|%s|%.2f", getClass().getSimpleName(), getName(), getSize(), getPrice());
+    }
+
+    @Override
+    public String toReceipt() {
+        return String.format("%S %s: $%.2f", getSize(), getName(), getPrice());
+    }
 }
