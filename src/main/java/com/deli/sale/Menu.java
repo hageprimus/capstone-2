@@ -164,48 +164,53 @@ public class Menu {
             try {
                 for (var i = 0; i < items.size(); i++) {
                     if (Integer.parseInt(userInput.trim())-1 == i) {
+                        valid = true;
                         //TODO: make this less brittle possibly?
                         if (itemType.equalsIgnoreCase("size"))
                             s.setSize(items.get(i));
                         else
                             s.setBread(items.get(i));
-                        valid = true;
                         break;
                     }
                 }
             } catch (IllegalArgumentException e) {
                 System.out.println(INVALID_SANDWICH_INPUT);
                 if (DEBUG) e.printStackTrace();
+                userInput = getInputFromConsole(prompt);
             }
         } while (!valid);
     }
 
     private static void addListOfSandwichItems(String prompt, String itemType, List<String> items, Sandwich s) {
         String userInput = getInputFromConsole(prompt);
+        boolean valid = false;
         if (userInput.toLowerCase().contains("skip")) {
             System.out.println("Skipping " + itemType + " selection.");
             return;
         }
 
         //Parse user input as required
-        String[] tokens = userInput.split(",");
-        try {
-            for (String token : tokens) {
-                for (var i = 0; i < items.size(); i++) {
-                    if (Integer.parseInt(token.trim())-1 == i) {
-                        if (itemType.equalsIgnoreCase("extra")) {
-                            s.setExtraFlag(items.get(i), true);
-                        } else {
-                            s.setItem(itemType, items.get(i), true);
+        do {
+            String[] tokens = userInput.split(",");
+            try {
+                for (String token : tokens) {
+                    for (var i = 0; i < items.size(); i++) {
+                        if (Integer.parseInt(token.trim()) - 1 == i) {
+                            valid = true;
+                            if (itemType.equalsIgnoreCase("extra"))
+                                s.setExtraFlag(items.get(i), true);
+                            else
+                                s.setItem(itemType, items.get(i), true);
+                            break;
                         }
-                        break;
                     }
                 }
+            } catch (Exception e) {
+                System.out.println(INVALID_SANDWICH_INPUT);
+                if (DEBUG) e.printStackTrace();
+                userInput = getInputFromConsole(prompt);
             }
-        } catch (Exception e) {
-            System.out.println(INVALID_SANDWICH_INPUT);
-            if (DEBUG) e.printStackTrace();
-        }
+        } while (!valid);
     }
 
     private static void exit() {
