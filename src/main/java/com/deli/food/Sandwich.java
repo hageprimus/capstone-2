@@ -9,10 +9,10 @@ public class Sandwich implements Item {
     private String name;
     private String size;
     private String bread;
-    private Map<String, Boolean> meats;
-    private Map<String, Boolean> cheeses;
-    private Map<String, Boolean> toppings;
-    private Map<String, Boolean> sauces;
+    private final Map<String, Boolean> meats;
+    private final Map<String, Boolean> cheeses;
+    private final Map<String, Boolean> toppings;
+    private final Map<String, Boolean> sauces;
     private boolean extraMeat;
     private boolean extraCheese;
 
@@ -164,24 +164,25 @@ public class Sandwich implements Item {
         output.append(getName()).append("|");
         output.append(getSize()).append("|");
         output.append(getBread()).append("|");
-        flagOutputIterator(output, meats);
-        flagOutputIterator(output, cheeses);
-        flagOutputIterator(output, toppings);
-        flagOutputIterator(output, sauces);
+        flagOutputIterator(output, meats, MEAT_LIST);
+        flagOutputIterator(output, cheeses, CHEESE_LIST);
+        flagOutputIterator(output, toppings, TOPPING_LIST);
+        flagOutputIterator(output, sauces, SAUCE_LIST);
         output.append(isExtraMeat()).append("|");
         output.append(isExtraCheese());
         return output.toString();
     }
 
-    private void flagOutputIterator(StringBuilder output, boolean[] flags) {
-        for (var i = 0; i < flags.length; i++)
-            output.append(flags[i]).append(i == flags.length - 1 ? "|" : ",");
+    private void flagOutputIterator(StringBuilder output, Map<String, Boolean> items, String[] itemList) {
+        for (String item : items.keySet()) {
+            if (items.get(item)) output.append(item).append(item.equals(itemList[itemList.length - 1]) ? "|" : ",");
+        }
     }
 
     @Override
     public String toReceipt() {
         String topFormat = """
-                %s
+                %s - %s - %$.2f
                     %s
                     %s
                     %s
@@ -189,19 +190,20 @@ public class Sandwich implements Item {
                     %s
                     %s
                     %s
-                    %s
-                %$.2f
                 """;
-        String meatList = receiptOutputIterator(meats, MEAT_LIST);
-        String cheeseList = receiptOutputIterator(cheeses, CHEESE_LIST);
-        String toppingList = receiptOutputIterator(toppings, TOPPING_LIST);
-        String sauceList = receiptOutputIterator(sauces, SAUCE_LIST);
+        String meatList = receiptOutputIterator(meats);
+        String cheeseList = receiptOutputIterator(cheeses);
+        String toppingList = receiptOutputIterator(toppings);
+        String sauceList = receiptOutputIterator(sauces);
+        String extraMeat = isExtraMeat() ? "Extra meat" : "Standard meat";
+        String extraCheese = isExtraCheese() ? "Extra cheese" : "Standard cheese";
+        return String.format(topFormat, getName(), getSize(), getPrice(), getBread(), meatList, cheeseList, toppingList, sauceList, extraMeat, extraCheese);
     }
 
-    private String receiptOutputIterator(boolean[] flags, String[] items) {
+    private String receiptOutputIterator(Map<String, Boolean> items) {
         StringBuilder output = new StringBuilder();
-        for (var i = 0; i < items.length; i++) {
-            if (flags[i]) output.append(items[i].substring(0, 1).toUpperCase()).append(items[i].substring(1)).append("\n");
+        for (String item : items.keySet()) {
+            if (items.get(item)) output.append(item.substring(0, 1).toUpperCase()).append(item.substring(1)).append("\n");
         }
         return output.toString();
     }
