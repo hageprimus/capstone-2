@@ -14,14 +14,34 @@ public class Sandwich implements Item {
     private final Map<String, Boolean> cheeses;
     private final Map<String, Boolean> toppings;
     private final Map<String, Boolean> sauces;
-    private boolean extraMeat;
-    private boolean extraCheese;
+    private final boolean[] extraFlags;
 
     private static final String[] BREAD_LIST = {"white", "wheat", "rye", "wrap"};
     private static final String[] MEAT_LIST = {"steak", "ham", "salami", "beef", "chicken", "bacon"};
     private static final String[] CHEESE_LIST = {"american", "provolone", "cheddar", "swiss"};
     private static final String[] TOPPING_LIST = {"lettuce", "pepper", "onion", "tomato", "jalapeno", "cucumber", "pickle", "guacamole", "mushroom"};
     private static final String[] SAUCE_LIST = {"mayo", "mustard", "ketchup", "italian", "thousand", "vinaigrette"};
+    //If we add another "extra" option we need to update this here AND in the enum
+    //This is somewhat brittle unfortunately, but it makes the automatic menu generation easier
+    private static final String[] EXTRAS_LIST = {"meat", "cheese", "topping", "sauce", "toasted"};
+
+    private enum ExtraFlags {
+        MEAT(0),
+        CHEESE(1),
+        TOPPING(2),
+        SAUCE(3),
+        TOASTED(4);
+        
+        private final int index;
+        
+        ExtraFlags(int index) {
+            this.index = index;
+        }
+        
+        public int getIndex() {
+            return index;
+        }
+    }
 
     private enum Prices {
         SMALL(5.50, 1.00, 0.50, 0.75, 0.30),
@@ -71,21 +91,8 @@ public class Sandwich implements Item {
         this.cheeses = mapInitializer(CHEESE_LIST);
         this.toppings = mapInitializer(TOPPING_LIST);
         this.sauces = mapInitializer(SAUCE_LIST);
-        this.extraMeat = false;
-        this.extraCheese = false;
+        this.extraFlags = new boolean[]{false, false, false, false, false};
     }
-    
-//    public Sandwich(String name, String size, String bread, boolean[] meats, boolean[] cheeses, boolean[] toppings, boolean[] sauces, boolean extraMeat, boolean extraCheese) {
-//        this.name = name;
-//        this.size = size;
-//        this.bread = bread;
-//        this.meats = mapInitializer(MEAT_LIST, meats);
-//        this.cheeses = mapInitializer(CHEESE_LIST, cheeses);
-//        this.toppings = mapInitializer(TOPPING_LIST, toppings);
-//        this.sauces = mapInitializer(SAUCE_LIST, sauces);
-//        this.extraMeat = extraMeat;
-//        this.extraCheese = extraCheese;
-//    }
 
     private static Map<String, Boolean> mapInitializer(String[] itemList, boolean... flags) {
         Map<String, Boolean> items = new HashMap<>();
@@ -143,6 +150,7 @@ public class Sandwich implements Item {
         Map<String, Boolean> items;
         switch (itemType.toLowerCase()) {
             case "bread" ->     {return Arrays.stream(BREAD_LIST).collect(Collectors.toCollection(ArrayList::new));}
+            case "extra" ->     {return Arrays.stream(EXTRAS_LIST).collect(Collectors.toCollection(ArrayList::new));}
             case "meat" ->      items = meats;
             case "cheese" ->    items = cheeses;
             case "topping" ->   items = toppings;
@@ -151,21 +159,26 @@ public class Sandwich implements Item {
         }
         return new ArrayList<>(items.keySet());
     }
-
-    public boolean isExtraMeat() {
-        return extraMeat;
+    
+    public void setExtraFlag(String flagType, boolean flag) {
+        try {
+            ExtraFlags value = ExtraFlags.valueOf(flagType.toUpperCase());
+            extraFlags[value.getIndex()] = flag;
+        } catch (IllegalArgumentException e) {
+            System.out.println("Invalid flag passed to add extra item!");
+            e.printStackTrace();
+        }
     }
-
-    public void setExtraMeat(boolean extraMeat) {
-        this.extraMeat = extraMeat;
-    }
-
-    public boolean isExtraCheese() {
-        return extraCheese;
-    }
-
-    public void setExtraCheese(boolean extraCheese) {
-        this.extraCheese = extraCheese;
+    
+    public boolean isExtraFlag(String flagType) {
+        try {
+            ExtraFlags value = ExtraFlags.valueOf(flagType.toUpperCase());
+            return extraFlags[value.getIndex()];
+        } catch (IllegalArgumentException e) {
+            System.out.println("Invalid flag passed to add extra item!");
+            e.printStackTrace();
+        }
+        return false;
     }
     //endregion
 
@@ -178,11 +191,11 @@ public class Sandwich implements Item {
             for (String meat : meats.keySet()) {
                 if (meats.get(meat)) finalPrice = finalPrice.add(BigDecimal.valueOf(value.getMeat()));
             }
-            if (isExtraMeat()) finalPrice = finalPrice.add(BigDecimal.valueOf(value.getExtraMeat()));
+            if (isExtraFlag("meat")) finalPrice = finalPrice.add(BigDecimal.valueOf(value.getExtraMeat()));
             for (String cheese : cheeses.keySet()) {
                 if (cheeses.get(cheese)) finalPrice = finalPrice.add(BigDecimal.valueOf(value.getCheese()));
             }
-            if (isExtraCheese()) finalPrice = finalPrice.add(BigDecimal.valueOf(value.getExtraCheese()));
+            if (isExtraFlag("cheese")) finalPrice = finalPrice.add(BigDecimal.valueOf(value.getExtraCheese()));
             return finalPrice;
         } catch (IllegalArgumentException e) {
             System.out.println("Invalid size data for current sandwich!");
@@ -201,21 +214,22 @@ public class Sandwich implements Item {
         flagOutputIterator(output, cheeses, CHEESE_LIST);
         flagOutputIterator(output, toppings, TOPPING_LIST);
         flagOutputIterator(output, sauces, SAUCE_LIST);
-        output.append(isExtraMeat()).append("|");
-        output.append(isExtraCheese());
+        for (var i = 0; i < extraFlags.length; i++) {
+            output.append(extraFlags[i]).append(i == extraFlags.length-1 ? "|" : ",");
+        }
         return output.toString();
     }
 
     private void flagOutputIterator(StringBuilder output, Map<String, Boolean> items, String[] itemList) {
         for (String item : items.keySet()) {
-            output.append(items.get(item)).append(item.equals(itemList[itemList.length - 1]) ? "|" : ",");
+            output.append(items.get(item)).append(item.equals(itemList[itemList.length-1]) ? "|" : ",");
         }
     }
 
     @Override
     public String toReceipt() {
         String topFormat = """
-                %s - %s - %$.2f
+                %s - %s - $%.2f
                     %s
                     %s
                     %s
@@ -228,8 +242,8 @@ public class Sandwich implements Item {
         String cheeseList = receiptOutputIterator(cheeses);
         String toppingList = receiptOutputIterator(toppings);
         String sauceList = receiptOutputIterator(sauces);
-        String extraMeat = isExtraMeat() ? "Extra meat" : "Standard meat";
-        String extraCheese = isExtraCheese() ? "Extra cheese" : "Standard cheese";
+        String extraMeat = isExtraFlag("meat") ? String.format("Extra meat - $%.2f", Prices.valueOf(getSize().toUpperCase()).extraMeat) : "Standard meat";
+        String extraCheese = isExtraFlag("cheese") ? String.format("Extra cheese - $%.2f", Prices.valueOf(getSize().toUpperCase()).extraCheese) : "Standard cheese";
         return String.format(topFormat, getName(), getSize(), getPrice(), getBread(), meatList, cheeseList, toppingList, sauceList, extraMeat, extraCheese);
     }
 
