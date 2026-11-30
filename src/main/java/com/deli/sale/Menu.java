@@ -29,6 +29,7 @@ public class Menu {
 
     private static final String INVALID_MENU_INPUT = "Invalid menu input!";
     private static final String INVALID_SIZE_INPUT = "Please enter \"Small\", \"Medium\", or \"Large\".";
+    private static final String INVALID_BREAD_INPUT = "pick right bread";
     private static final String INVALID_SANDWICH_INPUT = "Please enter ingredient numbers separated with commas!";
     private static final String CANCEL_ORDER_PROMPT = "ok damn";
 
@@ -126,8 +127,8 @@ public class Menu {
         //Prompt user to build sandwich
         //NAME
         newSand.setName("Sandwich" + current.getItemCount("sandwich") + 1);
-        addSingleSandwichItem(sizeSelection, "size", sizes, newSand);
-        addSingleSandwichItem(breadSelection, "bread", breads, newSand);
+        addSingleSandwichItem(sizeSelection, "size", sizes, newSand, INVALID_SIZE_INPUT);
+        addSingleSandwichItem(breadSelection, "bread", breads, newSand, INVALID_BREAD_INPUT);
         addListOfSandwichItems(meatSelection, "meat", meats, newSand);
         addListOfSandwichItems(cheeseSelection, "cheese", cheeses, newSand);
         addListOfSandwichItems(toppingSelection, "topping", toppings, newSand);
@@ -157,7 +158,7 @@ public class Menu {
         return output.toString();
     }
 
-    private static void addSingleSandwichItem(String prompt, String itemType, List<String> items, Sandwich s) {
+    private static void addSingleSandwichItem(String prompt, String itemType, List<String> items, Sandwich s, String error) {
         String userInput = getInputFromConsole(prompt);
         boolean valid = false;
         do {
@@ -174,7 +175,7 @@ public class Menu {
                     }
                 }
             } catch (IllegalArgumentException e) {
-                System.out.println(INVALID_SANDWICH_INPUT);
+                System.out.println(error);
                 if (DEBUG) e.printStackTrace();
                 userInput = getInputFromConsole(prompt);
             }
