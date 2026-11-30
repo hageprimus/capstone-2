@@ -21,16 +21,43 @@ public class Sandwich implements Item {
     private static final String[] TOPPING_LIST = {"lettuce", "peppers", "onions", "tomatoes", "jalapenos", "cucumbers", "pickles", "guacamole", "mushrooms"};
     private static final String[] SAUCE_LIST = {"mayonnaise", "mustard", "ketchup", "italian", "thousand", "vinaigrette"};
 
-    private enum SANDWICH_PRICE {
-        SMALL(5.50),
-        MEDIUM(7.00),
-        LARGE(8.50);
-        private final double price;
-        SANDWICH_PRICE(double price) {
-            this.price = price;
+    private static enum SANDWICH_PRICE {
+        SMALL(5.50, 1.00, 0.50, 0.75, 0.30),
+        MEDIUM(7.00, 2.00, 1.00, 1.50, 0.60),
+        LARGE(8.50, 3.00, 1.50, 2.25, 0.90);
+
+        private final double base;
+        private final double meat;
+        private final double extraMeat;
+        private final double cheese;
+        private final double extraCheese;
+
+        SANDWICH_PRICE(double base, double meat, double extraMeat, double cheese, double extraCheese) {
+            this.base = base;
+            this.meat = meat;
+            this.extraMeat = extraMeat;
+            this.cheese = cheese;
+            this.extraCheese = extraCheese;
         }
-        public double getPrice() {
-            return price;
+
+        public double getBase() {
+            return base;
+        }
+
+        public double getMeat() {
+            return meat;
+        }
+
+        public double getExtraMeat() {
+            return extraMeat;
+        }
+
+        public double getCheese() {
+            return cheese;
+        }
+
+        public double getExtraCheese() {
+            return extraCheese;
         }
     };
 
@@ -142,20 +169,18 @@ public class Sandwich implements Item {
 
     @Override
     public BigDecimal getPrice() {
-        switch (size.toLowerCase()) {
-            case "small" -> {
-                return BigDecimal.valueOf(Sandwich.SANDWICH_PRICE.SMALL.getPrice());
-            }
-            case "medium" -> {
-                return BigDecimal.valueOf(Sandwich.SANDWICH_PRICE.MEDIUM.getPrice());
-            }
-            case "large" -> {
-                return BigDecimal.valueOf(Sandwich.SANDWICH_PRICE.LARGE.getPrice());
-            }
-            default -> {
-                throw new InputMismatchException();
-            }
+        BigDecimal finalPrice;
+        SANDWICH_PRICE value = SANDWICH_PRICE.valueOf(getSize().toUpperCase());
+        finalPrice = BigDecimal.valueOf(value.getBase());
+        for (String meat : meats.keySet()) {
+            if (meats.get(meat)) finalPrice = finalPrice.add(BigDecimal.valueOf(value.getMeat()));
         }
+        if (isExtraMeat()) finalPrice = finalPrice.add(BigDecimal.valueOf(value.getExtraMeat()));
+        for (String cheese : cheeses.keySet()) {
+            if (cheeses.get(cheese)) finalPrice = finalPrice.add(BigDecimal.valueOf(value.getCheese()));
+        }
+        if (isExtraCheese()) finalPrice = finalPrice.add(BigDecimal.valueOf(value.getExtraCheese()));
+        return finalPrice;
     }
 
     @Override
