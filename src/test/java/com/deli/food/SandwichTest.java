@@ -13,10 +13,13 @@ class SandwichTest {
         test.setSize("medium");
         test.setBread("rye");
         test.setMeat("bacon", true);
+        test.setMeat("chicken", true);
+        test.setExtraMeat(true);
         test.setCheese("american", true);
+        test.setExtraCheese(true);
         test.setTopping("lettuce", true);
         test.setTopping("tomato", true);
         test.setSauce("mayo", true);
-        assertEquals(BigDecimal.valueOf(10.50), test.getPrice());
+        assertEquals(BigDecimal.valueOf(14.10), test.getPrice());
     }
 }
