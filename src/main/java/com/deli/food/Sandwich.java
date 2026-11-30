@@ -1,10 +1,10 @@
 package com.deli.food;
 
+import com.deli.ItemFormatter;
+
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class Sandwich implements Item {
     private String name;
@@ -17,8 +17,7 @@ public class Sandwich implements Item {
     private boolean extraMeat;
     private boolean extraCheese;
 
-    //TODO: make this not public or move it
-    public static final String[] BREAD_LIST = {"white", "wheat", "rye", "wrap"};
+    private static final String[] BREAD_LIST = {"white", "wheat", "rye", "wrap"};
     private static final String[] MEAT_LIST = {"steak", "ham", "salami", "beef", "chicken", "bacon"};
     private static final String[] CHEESE_LIST = {"american", "provolone", "cheddar", "swiss"};
     private static final String[] TOPPING_LIST = {"lettuce", "pepper", "onion", "tomato", "jalapeno", "cucumber", "pickle", "guacamole", "mushroom"};
@@ -120,36 +119,37 @@ public class Sandwich implements Item {
         this.bread = bread;
     }
 
-    public boolean getMeat(String meat) {
-        return meats.get(meat);
+    public void setItem(String itemType, String itemName, boolean flag) {
+        switch (itemType.toLowerCase()) {
+            case "meat" ->      meats.replace(itemName, flag);
+            case "cheese" ->    cheeses.replace(itemName, flag);
+            case "topping" ->   toppings.replace(itemName, flag);
+            case "sauce" ->     sauces.replace(itemName, flag);
+            default -> throw new RuntimeException("Invalid item type!");
+        }
     }
 
-    public void setMeat(String meat, boolean flag) {
-        meats.replace(meat, flag);
+    public boolean getItem(String itemType, String itemName) {
+        switch (itemType.toLowerCase()) {
+            case "meat" ->      {return meats.get(itemName);}
+            case "cheese" ->    {return cheeses.get(itemName);}
+            case "topping" ->   {return toppings.get(itemName);}
+            case "sauce" ->     {return sauces.get(itemName);}
+            default -> throw new RuntimeException("Invalid item type!");
+        }
     }
 
-    public boolean getCheese(String cheese) {
-        return cheeses.get(cheese);
-    }
-
-    public void setCheese(String cheese, boolean flag) {
-        cheeses.replace(cheese, flag);
-    }
-
-    public boolean getTopping(String topping) {
-        return toppings.get(topping);
-    }
-
-    public void setTopping(String topping, boolean flag) {
-        toppings.replace(topping, flag);
-    }
-
-    public boolean getSauce(String sauce) {
-        return sauces.get(sauce);
-    }
-
-    public void setSauce(String sauce, boolean flag) {
-        sauces.replace(sauce, flag);
+    public List<String> getItemNames(String itemType) {
+        Map<String, Boolean> items;
+        switch (itemType.toLowerCase()) {
+            case "bread" ->     {return Arrays.stream(BREAD_LIST).collect(Collectors.toCollection(ArrayList::new));}
+            case "meat" ->      items = meats;
+            case "cheese" ->    items = cheeses;
+            case "topping" ->   items = toppings;
+            case "sauce" ->     items = sauces;
+            default -> throw new RuntimeException("Invalid item type!");
+        }
+        return new ArrayList<>(items.keySet());
     }
 
     public boolean isExtraMeat() {
@@ -168,18 +168,6 @@ public class Sandwich implements Item {
         this.extraCheese = extraCheese;
     }
     //endregion
-
-    public List<String> getItemNames(String itemType) {
-        Map<String, Boolean> items;
-        switch (itemType.toLowerCase()) {
-            case "meat" -> items = meats;
-            case "cheese" -> items = cheeses;
-            case "topping" -> items = toppings;
-            case "sauce" -> items = sauces;
-            default -> throw new RuntimeException("Invalid item type!");
-        }
-        return new ArrayList<>(items.keySet());
-    }
 
     @Override
     public BigDecimal getPrice() {
@@ -248,7 +236,7 @@ public class Sandwich implements Item {
     private String receiptOutputIterator(Map<String, Boolean> items) {
         StringBuilder output = new StringBuilder();
         for (String item : items.keySet()) {
-            if (items.get(item)) output.append(item.substring(0, 1).toUpperCase()).append(item.substring(1)).append("\n");
+            if (items.get(item)) output.append(ItemFormatter.format(item)).append("\n");
         }
         return output.toString();
     }

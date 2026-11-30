@@ -1,6 +1,11 @@
 package com.deli.sale;
 
-import java.util.Scanner;
+import com.deli.ItemFormatter;
+import com.deli.food.*;
+
+import javax.print.DocFlavor;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class Menu {
     private static Order current;
@@ -12,7 +17,16 @@ public class Menu {
     private static final String ORDER_MENU = "";
     private static final String EXIT_MENU = "";
 
+    private static final String BREAD_PROMPT  = "";
+    private static final String MEAT_PROMPT = "";
+    private static final String CHEESE_PROMPT = "";
+    private static final String TOPPING_PROMPT = "";
+    private static final String SAUCE_PROMPT  = "";
+    private static final String DRINK_PROMPT  = "";
+    private static final String SIDE_PROMPT  = "";
+
     private static final String INVALID_MENU_INPUT = "Invalid menu input!";
+    private static final String INVALID_SANDWICH_INPUT = "Please enter ingredient numbers separated with commas!";
 
     private enum MenuState {
         HOME,
@@ -34,7 +48,7 @@ public class Menu {
         do {
             switch (state) {
                 case HOME -> {
-                    userInput = getInputFromConsole(MAIN_MENU, s);
+                    userInput = getInputFromConsole(MAIN_MENU);
                     try {
                         command = Integer.parseInt(userInput);
                         switch (command) {
@@ -48,7 +62,7 @@ public class Menu {
                     }
                 }
                 case ORDER -> {
-                    userInput = getInputFromConsole(ORDER_MENU, s);
+                    userInput = getInputFromConsole(ORDER_MENU);
                     try {
                         command = Integer.parseInt(userInput);
                         switch (command) {
@@ -75,29 +89,109 @@ public class Menu {
     }
 
     private static void addSandwich() {
+        //Make new sandwich
+        Sandwich newSand = new Sandwich();
+
+        //Create selection lists
+        List<String> breads = newSand.getItemNames("bread");
+        List<String> meats = newSand.getItemNames("meat");
+        List<String> cheeses = newSand.getItemNames("cheese");
+        List<String> toppings = newSand.getItemNames("toppings");
+        List<String> sauces = newSand.getItemNames("sauces");
+
+        //Create selection prompts
+        String breadSelection = generateOrderPrompt(breads, BREAD_PROMPT);
+        String meatSelection = generateOrderPrompt(meats, MEAT_PROMPT);
+        String cheeseSelection = generateOrderPrompt(cheeses, CHEESE_PROMPT);
+        String toppingSelection = generateOrderPrompt(toppings, TOPPING_PROMPT);
+        String sauceSelection = generateOrderPrompt(sauces, SAUCE_PROMPT);
+
+        //Prompt user to build sandwich by ingredients
+        //BREAD
+        String userInput = "";
+        do {
+            userInput = getInputFromConsole(breadSelection);
+            try {
+                for (var i = 0; i < breads.size(); i++) {
+                    if (Integer.parseInt(userInput.trim()) == i) {
+                        newSand.setBread(breads.get(i));
+                        break;
+                    }
+                }
+            } catch (IllegalArgumentException e) {
+                System.out.println(INVALID_SANDWICH_INPUT);
+                if (DEBUG) e.printStackTrace();
+            }
+        } while (newSand.getBread().isEmpty());
+
+        //OTHER ITEMS
+        addSandwichItem(meatSelection, "meat", meats, newSand);
+        addSandwichItem(cheeseSelection, "cheese", cheeses, newSand);
+        addSandwichItem(toppingSelection, "topping", toppings, newSand);
+        addSandwichItem(sauceSelection, "sauce", sauces, newSand);
+
+        current.addItem(newSand);
     }
 
     private static void addSide() {
-
     }
 
     private static void addDrink() {
-
     }
+
     private static void checkout() {
+    }
+
+    private static String generateOrderPrompt(List<String> items, String initialPrompt) {
+        StringBuilder output = new StringBuilder(initialPrompt + "\n");
+        for (var i = 0; i < items.size(); i++) {
+            String toAppend = ItemFormatter.format(items.get(i));
+            output.append(i+1).append(" - ").append(toAppend).append("\n");
+        }
+        return output.toString();
+    }
+
+    private static void addSandwichItem(String prompt, String itemType, List<String> items, Sandwich s) {
+        //Catch errors in user input
+        String userInput;
+        do {
+            userInput = getInputFromConsole(prompt);
+            if (!userInput.contains(",") && !userInput.toLowerCase().contains("skip"))
+                throw new InputMismatchException(INVALID_SANDWICH_INPUT);
+        } while (!userInput.contains(",") && !userInput.toLowerCase().contains("skip"));
+
+        //Parse user input as required
+        if (userInput.toLowerCase().contains("skip")) {
+            System.out.println("Skipping " + itemType + " selection.");
+        } else {
+            String[] tokens = userInput.split(",");
+            try {
+                for (String token : tokens) {
+                    for (var i = 0; i < items.size(); i++) {
+                        if (Integer.parseInt(token.trim()) == i+1) {
+                            s.setItem(itemType, items.get(i), true);
+                            break;
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                System.out.println(INVALID_SANDWICH_INPUT);
+                if (DEBUG) e.printStackTrace();
+            }
+        }
     }
 
     private static void exit() {
         System.out.println(EXIT_MENU);
-        closeScanner(s);
+        closeScanner();
     }
 
-    private static String getInputFromConsole(String display, Scanner s) {
+    private static String getInputFromConsole(String display) {
         System.out.println(display);
         return s.nextLine().trim();
     }
 
-    private static void closeScanner(Scanner s) {
+    private static void closeScanner() {
         s.close();
     }
 }
