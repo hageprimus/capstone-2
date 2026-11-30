@@ -83,7 +83,6 @@ public class Sandwich implements Item {
         this.sauces = mapInitializer(SAUCE_LIST, sauces);
         this.extraMeat = extraMeat;
         this.extraCheese = extraCheese;
-
     }
 
     private static Map<String, Boolean> mapInitializer(String[] itemList, boolean... flags) {
