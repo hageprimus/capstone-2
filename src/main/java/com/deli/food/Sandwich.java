@@ -1,40 +1,70 @@
 package com.deli.food;
 
 import java.math.BigDecimal;
+import java.util.HashMap;
 import java.util.InputMismatchException;
+import java.util.Map;
 
 public class Sandwich implements Item {
     private String name;
     private String size;
     private String bread;
-    private boolean[] meats;
-    private boolean[] cheeses;
-    private boolean[] toppings;
-    private boolean[] sauces;
+    private Map<String, Boolean> meats;
+    private Map<String, Boolean> cheeses;
+    private Map<String, Boolean> toppings;
+    private Map<String, Boolean> sauces;
     private boolean extraMeat;
     private boolean extraCheese;
 
-    private static final String[] MEAT_LIST = {"steak", "ham", "salami", "roast beef", "chicken", "bacon"};
+    private static final String[] MEAT_LIST = {"steak", "ham", "salami", "beef", "chicken", "bacon"};
     private static final String[] CHEESE_LIST = {"american, provolone, cheddar, swiss"};
     private static final String[] TOPPING_LIST = {"lettuce", "peppers", "onions", "tomatoes", "jalapenos", "cucumbers", "pickles", "guacamole", "mushrooms"};
     private static final String[] SAUCE_LIST = {"mayonnaise", "mustard", "ketchup", "italian", "thousand", "vinaigrette"};
-
 
     private enum SANDWICH_PRICE {
         SMALL(5.50),
         MEDIUM(7.00),
         LARGE(8.50);
-
         private final double price;
-
         SANDWICH_PRICE(double price) {
             this.price = price;
         }
-
         public double getPrice() {
             return price;
         }
     };
+
+    public Sandwich() {
+        this.name = "";
+        this.size = "";
+        this.bread = "";
+        this.meats = mapInitializer(MEAT_LIST);
+        this.cheeses = mapInitializer(CHEESE_LIST);
+        this.toppings = mapInitializer(TOPPING_LIST);
+        this.sauces = mapInitializer(SAUCE_LIST);
+        this.extraMeat = false;
+        this.extraCheese = false;
+    }
+    
+    public Sandwich(String name, String size, String bread, boolean[] meats, boolean[] cheeses, boolean[] toppings, boolean[] sauces, boolean extraMeat, boolean extraCheese) {
+        this.name = name;
+        this.size = size;
+        this.bread = bread;
+        this.meats = mapInitializer(MEAT_LIST, meats);
+        this.cheeses = mapInitializer(CHEESE_LIST, cheeses);
+        this.toppings = mapInitializer(TOPPING_LIST, toppings);
+        this.sauces = mapInitializer(SAUCE_LIST, sauces);
+        this.extraMeat = extraMeat;
+        this.extraCheese = extraCheese;
+
+    }
+
+    private static Map<String, Boolean> mapInitializer(String[] itemList, boolean... flags) {
+        Map<String, Boolean> items = new HashMap<>();
+        for (var i = 0; i < itemList.length; i++)
+            items.put(itemList[i], i < flags.length && flags[i]);
+        return items;
+    }
 
     //region Getters/Setters
     public String getName() {
@@ -61,36 +91,36 @@ public class Sandwich implements Item {
         this.bread = bread;
     }
 
-    public boolean[] getMeats() {
-        return meats;
+    public boolean getMeat(String meat) {
+        return meats.get(meat);
     }
 
-    public void setMeats(boolean[] meats) {
-        this.meats = meats;
+    public void setMeat(String meat, boolean flag) {
+        meats.replace(meat, flag);
     }
 
-    public boolean[] getCheeses() {
-        return cheeses;
+    public boolean getCheese(String cheese) {
+        return cheeses.get(cheese);
     }
 
-    public void setCheeses(boolean[] cheeses) {
-        this.cheeses = cheeses;
+    public void setCheese(String cheese, boolean flag) {
+        cheeses.replace(cheese, flag);
     }
 
-    public boolean[] getToppings() {
-        return toppings;
+    public boolean getTopping(String topping) {
+        return toppings.get(topping);
     }
 
-    public void setToppings(boolean[] toppings) {
-        this.toppings = toppings;
+    public void setTopping(String topping, boolean flag) {
+        toppings.replace(topping, flag);
     }
 
-    public boolean[] getSauces() {
-        return sauces;
+    public boolean getSauce(String sauce) {
+        return sauces.get(sauce);
     }
 
-    public void setSauces(boolean[] sauces) {
-        this.sauces = sauces;
+    public void setSauce(String sauce, boolean flag) {
+        sauces.replace(sauce, flag);
     }
 
     public boolean isExtraMeat() {
@@ -130,17 +160,49 @@ public class Sandwich implements Item {
 
     @Override
     public String toString() {
-//        return String.format("%s|%s|%s|%s|%s|%s|%s|%b|%b",
-//                getClass().getSimpleName(), getName(), getSize(), getBreadType(),
-//                getMeatType(), getCheeseType(), getSauceType(), isExtraMeat(), isExtraCheese());
+        StringBuilder output = new StringBuilder(getClass().getSimpleName() + "|");
+        output.append(getName()).append("|");
+        output.append(getSize()).append("|");
+        output.append(getBread()).append("|");
+        flagOutputIterator(output, meats);
+        flagOutputIterator(output, cheeses);
+        flagOutputIterator(output, toppings);
+        flagOutputIterator(output, sauces);
+        output.append(isExtraMeat()).append("|");
+        output.append(isExtraCheese());
+        return output.toString();
+    }
+
+    private void flagOutputIterator(StringBuilder output, boolean[] flags) {
+        for (var i = 0; i < flags.length; i++)
+            output.append(flags[i]).append(i == flags.length - 1 ? "|" : ",");
     }
 
     @Override
     public String toReceipt() {
-//        String format = """
-//                %s
-//                    Meat:
-//                """
-//        return
+        String topFormat = """
+                %s
+                    %s
+                    %s
+                    %s
+                    %s
+                    %s
+                    %s
+                    %s
+                    %s
+                %$.2f
+                """;
+        String meatList = receiptOutputIterator(meats, MEAT_LIST);
+        String cheeseList = receiptOutputIterator(cheeses, CHEESE_LIST);
+        String toppingList = receiptOutputIterator(toppings, TOPPING_LIST);
+        String sauceList = receiptOutputIterator(sauces, SAUCE_LIST);
+    }
+
+    private String receiptOutputIterator(boolean[] flags, String[] items) {
+        StringBuilder output = new StringBuilder();
+        for (var i = 0; i < items.length; i++) {
+            if (flags[i]) output.append(items[i].substring(0, 1).toUpperCase()).append(items[i].substring(1)).append("\n");
+        }
+        return output.toString();
     }
 }

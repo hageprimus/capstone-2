@@ -8,13 +8,10 @@ public class Drink implements Item {
         SMALL(2.00),
         MEDIUM(2.50),
         LARGE(3.00);
-
         private final double price;
-
         DRINK_PRICE(double price) {
             this.price = price; 
         }
-
         public double getPrice() {
             return price;
         }
