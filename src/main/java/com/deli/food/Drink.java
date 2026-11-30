@@ -48,20 +48,14 @@ public class Drink implements Item {
 
     @Override
     public BigDecimal getPrice() {
-        switch (size.toLowerCase()) {
-            case "small" -> {
-                return BigDecimal.valueOf(DRINK_PRICE.SMALL.getPrice());
-            }
-            case "medium" -> {
-                return BigDecimal.valueOf(DRINK_PRICE.MEDIUM.getPrice());
-            }
-            case "large" -> {
-                return BigDecimal.valueOf(DRINK_PRICE.LARGE.getPrice());
-            }
-            default -> {
-                throw new InputMismatchException();
-            }
+        try {
+            DRINK_PRICE value = DRINK_PRICE.valueOf(getSize().toUpperCase());
+            return BigDecimal.valueOf(value.getPrice());
+        } catch (IllegalArgumentException e) {
+            System.out.println("Invalid size data for drink!");
+            e.printStackTrace();
         }
+        return BigDecimal.ZERO;
     }
 
     @Override
