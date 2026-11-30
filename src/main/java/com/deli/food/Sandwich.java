@@ -1,7 +1,9 @@
 package com.deli.food;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class Sandwich implements Item {
@@ -22,7 +24,7 @@ public class Sandwich implements Item {
     private static final String[] TOPPING_LIST = {"lettuce", "pepper", "onion", "tomato", "jalapeno", "cucumber", "pickle", "guacamole", "mushroom"};
     private static final String[] SAUCE_LIST = {"mayo", "mustard", "ketchup", "italian", "thousand", "vinaigrette"};
 
-    private static enum Prices {
+    private enum Prices {
         SMALL(5.50, 1.00, 0.50, 0.75, 0.30),
         MEDIUM(7.00, 2.00, 1.00, 1.50, 0.60),
         LARGE(8.50, 3.00, 1.50, 2.25, 0.90);
@@ -60,7 +62,7 @@ public class Sandwich implements Item {
         public double getExtraCheese() {
             return extraCheese;
         }
-    };
+    }
 
     public Sandwich() {
         this.name = "";
@@ -166,6 +168,18 @@ public class Sandwich implements Item {
         this.extraCheese = extraCheese;
     }
     //endregion
+
+    public List<String> getItemNames(String itemType) {
+        Map<String, Boolean> items;
+        switch (itemType.toLowerCase()) {
+            case "meat" -> items = meats;
+            case "cheese" -> items = cheeses;
+            case "topping" -> items = toppings;
+            case "sauce" -> items = sauces;
+            default -> throw new RuntimeException("Invalid item type!");
+        }
+        return new ArrayList<>(items.keySet());
+    }
 
     @Override
     public BigDecimal getPrice() {
