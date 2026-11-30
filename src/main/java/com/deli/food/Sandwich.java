@@ -168,17 +168,23 @@ public class Sandwich implements Item {
 
     @Override
     public BigDecimal getPrice() {
-        BigDecimal finalPrice;
-        SANDWICH_PRICE value = SANDWICH_PRICE.valueOf(getSize().toUpperCase());
-        finalPrice = BigDecimal.valueOf(value.getBase());
-        for (String meat : meats.keySet()) {
-            if (meats.get(meat)) finalPrice = finalPrice.add(BigDecimal.valueOf(value.getMeat()));
+        BigDecimal finalPrice = BigDecimal.ZERO;
+        try {
+            SANDWICH_PRICE value = SANDWICH_PRICE.valueOf(getSize().toUpperCase());
+            finalPrice = BigDecimal.valueOf(value.getBase());
+            for (String meat : meats.keySet()) {
+                if (meats.get(meat)) finalPrice = finalPrice.add(BigDecimal.valueOf(value.getMeat()));
+            }
+            if (isExtraMeat()) finalPrice = finalPrice.add(BigDecimal.valueOf(value.getExtraMeat()));
+            for (String cheese : cheeses.keySet()) {
+                if (cheeses.get(cheese)) finalPrice = finalPrice.add(BigDecimal.valueOf(value.getCheese()));
+            }
+            if (isExtraCheese()) finalPrice = finalPrice.add(BigDecimal.valueOf(value.getExtraCheese()));
+            return finalPrice;
+        } catch (IllegalArgumentException e) {
+            System.out.println("Invalid size data for current sandwich!");
+            e.printStackTrace();
         }
-        if (isExtraMeat()) finalPrice = finalPrice.add(BigDecimal.valueOf(value.getExtraMeat()));
-        for (String cheese : cheeses.keySet()) {
-            if (cheeses.get(cheese)) finalPrice = finalPrice.add(BigDecimal.valueOf(value.getCheese()));
-        }
-        if (isExtraCheese()) finalPrice = finalPrice.add(BigDecimal.valueOf(value.getExtraCheese()));
         return finalPrice;
     }
 
