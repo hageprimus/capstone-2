@@ -22,9 +22,9 @@ public class Drink implements Item {
     private String name;
     private String size;
 
-    public Drink(String name, String size) {
-        this.name = name;
-        this.size = size;
+    public Drink() {
+        this.name = "";
+        this.size = "";
     }
 
     //region Getters/Setters
