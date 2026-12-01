@@ -126,6 +126,7 @@ public class Sandwich implements Item {
         this.bread = bread;
     }
 
+    //TODO: make these braindead specific methods and move all the switch stuff to Menu
     public void setItem(String itemType, String itemName, boolean flag) {
         switch (itemType.toLowerCase()) {
             case "meat" ->      meats.replace(itemName, flag);

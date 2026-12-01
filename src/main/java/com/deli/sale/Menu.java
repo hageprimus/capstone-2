@@ -207,6 +207,7 @@ public class Menu  {
     }
 
     private static void checkout() {
+
     }
 
     private static String generateOrderPrompt(List<String> items, String initialPrompt) {
