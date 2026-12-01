@@ -21,6 +21,7 @@ public class Drink implements Item {
 
     private String name;
     private String size;
+    private static final int PRIORITY = 2;
 
     public Drink() {
         this.name = "";
@@ -60,6 +61,11 @@ public class Drink implements Item {
     @Override
     public String toString() {
         return String.format("%s|%s|%s|%.2f", getClass().getSimpleName(), getName(), getSize(), getPrice());
+    }
+
+    @Override
+    public int getPriority() {
+        return PRIORITY;
     }
 
     @Override

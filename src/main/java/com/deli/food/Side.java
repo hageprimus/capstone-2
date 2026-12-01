@@ -6,6 +6,8 @@ public abstract class Side implements Item {
     private String name;
     private BigDecimal price;
 
+    private static final int PRIORITY = 1;
+
     public Side(String name, BigDecimal price) {
         this.name = name;
         this.price = price;
@@ -33,6 +35,11 @@ public abstract class Side implements Item {
     @Override
     public String toString() {
         return String.format("%s|%s|%.2f", getClass().getSimpleName(), getName(), getPrice());
+    }
+
+    @Override
+    public int getPriority() {
+        return PRIORITY;
     }
 
     @Override

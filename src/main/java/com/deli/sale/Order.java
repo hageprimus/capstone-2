@@ -3,6 +3,7 @@ import com.deli.food.*;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class Order {
@@ -39,7 +40,12 @@ public class Order {
 
     //TODO: format order output for receipt
     public String toReceipt() {
-        return "";
+        StringBuilder output = new StringBuilder();
+        items.sort(Comparator.comparing(Item::getPriority));    //Sort all items by internal priority
+        for (Item i : items) {
+            output.append(toReceipt()).append("\n");
+        }
+        return output.toString();
     }
 
     @Override
