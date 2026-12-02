@@ -1,6 +1,6 @@
 package com.deli.food;
 
-import com.deli.DeliData;
+import com.deli.data.DeliData;
 
 import java.math.BigDecimal;
 

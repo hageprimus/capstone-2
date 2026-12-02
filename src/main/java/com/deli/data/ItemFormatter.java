@@ -1,4 +1,4 @@
-package com.deli;
+package com.deli.data;
 
 public abstract class ItemFormatter {
     private ItemFormatter() {};

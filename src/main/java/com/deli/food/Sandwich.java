@@ -1,8 +1,6 @@
 package com.deli.food;
 
-import com.deli.DeliData;
-import com.deli.ItemFormatter;
-
+import com.deli.data.*;
 import java.math.BigDecimal;
 import java.util.*;
 
@@ -116,7 +114,7 @@ public class Sandwich implements Item {
             if (getExtra("cheese")) finalPrice = finalPrice.add(BigDecimal.valueOf(value.getExtraCheese()));
             return finalPrice;
         } catch (IllegalArgumentException e) {
-            System.out.println("Invalid size data for current sandwich!");
+            System.out.println("Invalid size data for sandwich " + this);
             e.printStackTrace();
         }
         return finalPrice;

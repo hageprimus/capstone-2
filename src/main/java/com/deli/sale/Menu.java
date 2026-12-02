@@ -1,9 +1,7 @@
 package com.deli.sale;
 
-import com.deli.DeliData;
-import com.deli.ItemFormatter;
+import com.deli.data.*;
 import com.deli.food.*;
-
 import java.math.BigDecimal;
 import java.util.*;
 import java.util.function.Consumer;
@@ -180,15 +178,15 @@ public class Menu  {
         return output.toString();
     }
 
-    private static void addItemParameter(Item item, String prompt, String error, List<String> items, Consumer<String> field) {
+    private static void addItemParameter(Item i, String prompt, String error, List<String> itemNames, Consumer<String> field) {
         String userInput = getInputFromConsole(prompt);
         boolean valid = false;
         do {
             try {
-                for (var i = 0; i < items.size(); i++) {
-                    if (Integer.parseInt(userInput.trim())-1 == i) {
+                for (var j = 0; j < itemNames.size(); j++) {
+                    if (Integer.parseInt(userInput.trim())-1 == j) {
                         valid = true;
-                        field.accept(items.get(i));
+                        field.accept(itemNames.get(j));
                         break;
                     }
                 }
@@ -200,7 +198,7 @@ public class Menu  {
         } while (!valid);
     }
 
-    private static void addListOfSandwichItems(Sandwich s, String prompt, String itemType, List<String> items) {
+    private static void addListOfSandwichItems(Sandwich s, String prompt, String itemType, List<String> itemNames) {
         String userInput = getInputFromConsole(prompt);
         boolean valid = false;
         if (userInput.toLowerCase().contains("skip")) {
@@ -213,15 +211,15 @@ public class Menu  {
             String[] tokens = userInput.split(",");
             try {
                 for (String token : tokens) {
-                    for (var i = 0; i < items.size(); i++) {
-                        if (Integer.parseInt(token.trim()) - 1 == i) {
+                    for (var j = 0; j < itemNames.size(); j++) {
+                        if (Integer.parseInt(token.trim()) - 1 == j) {
                             valid = true;
                             switch (itemType.toLowerCase()) {
-                                case "meat"     -> s.setMeat(items.get(i), true);
-                                case "cheese"   -> s.setCheese(items.get(i), true);
-                                case "topping"  -> s.setTopping(items.get(i), true);
-                                case "sauce"    -> s.setSauce(items.get(i), true);
-                                case "extra"    -> s.setExtra(items.get(i), true);
+                                case "meat"     -> s.setMeat(itemNames.get(j), true);
+                                case "cheese"   -> s.setCheese(itemNames.get(j), true);
+                                case "topping"  -> s.setTopping(itemNames.get(j), true);
+                                case "sauce"    -> s.setSauce(itemNames.get(j), true);
+                                case "extra"    -> s.setExtra(itemNames.get(j), true);
                                 default         -> throw new InputMismatchException(DeliData.INVALID_SANDWICH_INPUT);
                             }
                         }
