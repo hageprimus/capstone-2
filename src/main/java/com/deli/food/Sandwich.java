@@ -130,9 +130,9 @@ public class Sandwich extends Item {
         return output.toString();
     }
 
-    private void flagOutputIterator(StringBuilder output, Map<String, Boolean> items, String[] itemList) {
+    private void flagOutputIterator(StringBuilder output, Map<String, Boolean> items, String[] itemNames) {
         for (String item : items.keySet()) {
-            output.append(items.get(item)).append(item.equals(itemList[itemList.length-1]) ? "|" : ",");
+            output.append(items.get(item)).append(item.equals(itemNames[itemNames.length-1]) ? "|" : ",");
         }
     }
 
