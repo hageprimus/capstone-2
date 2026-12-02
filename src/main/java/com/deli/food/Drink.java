@@ -1,5 +1,7 @@
 package com.deli.food;
 
+import com.deli.DeliData;
+
 import java.math.BigDecimal;
 
 public class Drink implements Item {
@@ -10,22 +12,6 @@ public class Drink implements Item {
     public Drink() {
         this.name = "";
         this.size = "";
-    }
-
-    private enum Price {
-        SMALL(2.00),
-        MEDIUM(2.50),
-        LARGE(3.00);
-
-        private final double price;
-
-        Price(double price) {
-            this.price = price;
-        }
-
-        public double getPrice() {
-            return price;
-        }
     }
 
     //region Getters/Setters
@@ -49,7 +35,7 @@ public class Drink implements Item {
     @Override
     public BigDecimal getPrice() {
         try {
-            Price value = Price.valueOf(getSize().toUpperCase());
+            DeliData.DrinkPrices value = DeliData.DrinkPrices.valueOf(getSize().toUpperCase());
             return BigDecimal.valueOf(value.getPrice());
         } catch (IllegalArgumentException e) {
             System.out.println("Invalid size data for drink!");

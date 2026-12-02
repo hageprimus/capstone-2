@@ -3,8 +3,61 @@ package com.deli;
 public abstract class DeliData {
     private DeliData(){}
 
-    //PRICES (most prices are defined in class private enums)
-    //TODO: consider changing that fact?
+    //PRICES
+    public enum SandwichPrices {
+        SMALL(5.50, 1.00, 0.50, 0.75, 0.30),
+        MEDIUM(7.00, 2.00, 1.00, 1.50, 0.60),
+        LARGE(8.50, 3.00, 1.50, 2.25, 0.90);
+
+        private final double base;
+        private final double meat;
+        private final double extraMeat;
+        private final double cheese;
+        private final double extraCheese;
+
+        SandwichPrices(double base, double meat, double extraMeat, double cheese, double extraCheese) {
+            this.base = base;
+            this.meat = meat;
+            this.extraMeat = extraMeat;
+            this.cheese = cheese;
+            this.extraCheese = extraCheese;
+        }
+
+        public double getBase() {
+            return base;
+        }
+
+        public double getMeat() {
+            return meat;
+        }
+
+        public double getExtraMeat() {
+            return extraMeat;
+        }
+
+        public double getCheese() {
+            return cheese;
+        }
+
+        public double getExtraCheese() {
+            return extraCheese;
+        }
+    }
+    public enum DrinkPrices {
+        SMALL(2.00),
+        MEDIUM(2.50),
+        LARGE(3.00);
+
+        private final double price;
+
+        DrinkPrices(double price) {
+            this.price = price;
+        }
+
+        public double getPrice() {
+            return price;
+        }
+    }
     public static final double CHIPS_PRICE = 1.50;
 
     //INGREDIENT LISTS
