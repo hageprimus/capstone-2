@@ -1,6 +1,8 @@
 package com.deli.data;
-
 public abstract class DeliData {
+    /**
+     * All CONSTANT data for deli items, menu displays, and menu prompts should be contained in this class.
+     */
     private DeliData(){}
 
     //PRICES
