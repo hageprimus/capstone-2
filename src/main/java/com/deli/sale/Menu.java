@@ -5,12 +5,11 @@ import com.deli.food.*;
 import java.math.BigDecimal;
 import java.util.*;
 import java.util.function.Consumer;
-import java.util.stream.Collectors;
 
-public class Menu  {
+public abstract class Menu  {
     private static MenuState state = MenuState.HOME;
     private static Order current = new Order();
-    
+
     private static final Scanner s = new Scanner(System.in);
     private static final boolean DEBUG = true;
 
@@ -22,6 +21,8 @@ public class Menu  {
         DRINK,
         CHECKOUT,
     }
+
+    private Menu(){}
 
     public static void run() {
         //Initialize menu variables
