@@ -5,23 +5,9 @@ import com.deli.data.DeliData;
 import java.math.BigDecimal;
 
 public class Drink extends Item {
-    private String size;
     private static final int PRIORITY = 2;
 
-    public Drink() {
-        super();
-        this.size = "";
-    }
-
-    //region Getters/Setters
-    public String getSize() {
-        return size;
-    }
-
-    public void setSize(String size) {
-        this.size = size;
-    }
-    //endregion
+    public Drink() {super();}
 
     @Override
     public BigDecimal getPrice() {

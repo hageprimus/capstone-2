@@ -5,7 +5,6 @@ import java.math.BigDecimal;
 import java.util.*;
 
 public class Sandwich extends Item {
-    private String size;
     private String bread;
     private final Map<String, Boolean> meats;
     private final Map<String, Boolean> cheeses;
@@ -15,7 +14,6 @@ public class Sandwich extends Item {
 
     public Sandwich() {
         super();
-        this.size = "";
         this.bread = "";
         this.meats = mapInitializer(DeliData.MEAT_LIST);
         this.cheeses = mapInitializer(DeliData.CHEESE_LIST);
@@ -32,14 +30,6 @@ public class Sandwich extends Item {
     }
 
     //region Getters/Setters
-    public String getSize() {
-        return size;
-    }
-
-    public void setSize(String size) {
-        this.size = size;
-    }
-
     public String getBread() {
         return bread;
     }
@@ -47,45 +37,45 @@ public class Sandwich extends Item {
     public void setBread(String bread) {
         this.bread = bread;
     }
-    
-    public void setMeat(String itemName, boolean flag) {
-        meats.replace(itemName, flag);
-    }
-    
+
     public boolean getMeat(String itemName) {
         return meats.get(itemName);
     }
 
-    public void setCheese(String itemName, boolean flag) {
-        cheeses.replace(itemName, flag);
+    public void setMeat(String itemName, boolean flag) {
+        meats.replace(itemName, flag);
     }
 
     public boolean getCheese(String itemName) {
         return cheeses.get(itemName);
     }
 
-    public void setTopping(String itemName, boolean flag) {
-        toppings.replace(itemName, flag);
+    public void setCheese(String itemName, boolean flag) {
+        cheeses.replace(itemName, flag);
     }
 
     public boolean getTopping(String itemName) {
         return toppings.get(itemName);
     }
 
-    public void setSauce(String itemName, boolean flag) {
-        sauces.replace(itemName, flag);
+    public void setTopping(String itemName, boolean flag) {
+        toppings.replace(itemName, flag);
     }
 
     public boolean getSauce(String itemName) {
         return sauces.get(itemName);
     }
 
-    public void setExtra(String itemName, boolean flag) {
-        extras.replace(itemName, flag);
+    public void setSauce(String itemName, boolean flag) {
+        sauces.replace(itemName, flag);
     }
 
     public boolean getExtra(String itemName) {
         return extras.get(itemName);
+    }
+
+    public void setExtra(String itemName, boolean flag) {
+        extras.replace(itemName, flag);
     }
     //endregion
 
