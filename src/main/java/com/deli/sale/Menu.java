@@ -87,34 +87,25 @@ public class Menu  {
         //Make new sandwich
         Sandwich newSand = new Sandwich();
 
-        //Get lists of parameters
-        List<String> sizes = Arrays.stream(DeliData.SIZE_LIST).collect(Collectors.toCollection(ArrayList::new));
-        List<String> breads = Arrays.stream(DeliData.BREAD_LIST).collect(Collectors.toCollection(ArrayList::new));
-        List<String> meats = Arrays.stream(DeliData.MEAT_LIST).collect(Collectors.toCollection(ArrayList::new));
-        List<String> cheeses = Arrays.stream(DeliData.CHEESE_LIST).collect(Collectors.toCollection(ArrayList::new));
-        List<String> toppings = Arrays.stream(DeliData.TOPPING_LIST).collect(Collectors.toCollection(ArrayList::new));
-        List<String> sauces = Arrays.stream(DeliData.SAUCE_LIST).collect(Collectors.toCollection(ArrayList::new));
-        List<String> extras = Arrays.stream(DeliData.EXTRA_LIST).collect(Collectors.toCollection(ArrayList::new));
-
         //Create selection prompts
-        String sizeSelection = generateOrderPrompt(sizes, DeliData.SIZE_SANDWICH_PROMPT);
-        String breadSelection = generateOrderPrompt(breads, DeliData.BREAD_PROMPT);
-        String meatSelection = generateOrderPrompt(meats, DeliData.MEAT_PROMPT);
-        String cheeseSelection = generateOrderPrompt(cheeses, DeliData.CHEESE_PROMPT);
-        String toppingSelection = generateOrderPrompt(toppings, DeliData.TOPPING_PROMPT);
-        String sauceSelection = generateOrderPrompt(sauces, DeliData.SAUCE_PROMPT);
-        String extraSelection = generateOrderPrompt(extras, DeliData.EXTRAS_PROMPT);
+        String sizeSelection = generateOrderPrompt(DeliData.SIZE_LIST, DeliData.SIZE_SANDWICH_PROMPT);
+        String breadSelection = generateOrderPrompt(DeliData.BREAD_LIST, DeliData.BREAD_PROMPT);
+        String meatSelection = generateOrderPrompt(DeliData.MEAT_LIST, DeliData.MEAT_PROMPT);
+        String cheeseSelection = generateOrderPrompt(DeliData.CHEESE_LIST, DeliData.CHEESE_PROMPT);
+        String toppingSelection = generateOrderPrompt(DeliData.TOPPING_LIST, DeliData.TOPPING_PROMPT);
+        String sauceSelection = generateOrderPrompt(DeliData.SAUCE_LIST, DeliData.SAUCE_PROMPT);
+        String extraSelection = generateOrderPrompt(DeliData.EXTRA_LIST, DeliData.EXTRAS_PROMPT);
 
         //Prompt user to build sandwich
         //NAME
         newSand.setName("Sandwich " + (current.getItemCount("sandwich") + 1));
-        addItemParameter(newSand, sizeSelection, DeliData.INVALID_SIZE_INPUT, sizes, newSand::setSize);
-        addItemParameter(newSand, breadSelection, DeliData.INVALID_BREAD_INPUT, breads, newSand::setBread);
-        addListOfSandwichItems(newSand, meatSelection, "meat", meats);
-        addListOfSandwichItems(newSand, cheeseSelection, "cheese", cheeses);
-        addListOfSandwichItems(newSand, toppingSelection, "topping", toppings);
-        addListOfSandwichItems(newSand, sauceSelection, "sauce", sauces);
-        addListOfSandwichItems(newSand, extraSelection, "extra", extras);
+        addItemParameter(newSand, sizeSelection, DeliData.INVALID_SIZE_INPUT, DeliData.SIZE_LIST, newSand::setSize);
+        addItemParameter(newSand, breadSelection, DeliData.INVALID_BREAD_INPUT, DeliData.BREAD_LIST, newSand::setBread);
+        addListOfSandwichItems(newSand, meatSelection, "meat", DeliData.MEAT_LIST);
+        addListOfSandwichItems(newSand, cheeseSelection, "cheese", DeliData.CHEESE_LIST);
+        addListOfSandwichItems(newSand, toppingSelection, "topping", DeliData.TOPPING_LIST);
+        addListOfSandwichItems(newSand, sauceSelection, "sauce", DeliData.SAUCE_LIST);
+        addListOfSandwichItems(newSand, extraSelection, "extra", DeliData.EXTRA_LIST);
 
         //Add the final sandwich to our order, then send us back to the order menu
         current.addItem(newSand);
@@ -125,13 +116,9 @@ public class Menu  {
         //Initialize new side
         Side newSide = new Side();
 
-        //Get lists of parameters
-        //TODO: add multiple types of chips?
-        List<String> sides = Arrays.stream(DeliData.SIDE_LIST).collect(Collectors.toCollection(ArrayList::new));
-
         //Create selection prompts
-        String sideSelection = generateOrderPrompt(sides, DeliData.SIDE_PROMPT);
-        addItemParameter(newSide, sideSelection, DeliData.INVALID_BREAD_INPUT, sides, newSide::setName);
+        String sideSelection = generateOrderPrompt(DeliData.SIDE_LIST, DeliData.SIDE_PROMPT);
+        addItemParameter(newSide, sideSelection, DeliData.INVALID_BREAD_INPUT, DeliData.SIDE_LIST, newSide::setName);
 
         //Set price if necessary
         //This is a switch statement to make it easily extendable
@@ -149,16 +136,12 @@ public class Menu  {
         //Make new drink
         Drink newDrink = new Drink();
 
-        //Get lists of parameters
-        //TODO: add multiple types of drink (name field)
-        List<String> sizes = Arrays.stream(DeliData.SIZE_LIST).collect(Collectors.toCollection(ArrayList::new));
-
         //Create selection prompts
-        String sizeSelection = generateOrderPrompt(sizes, DeliData.SIZE_DRINK_PROMPT);
+        String sizeSelection = generateOrderPrompt(DeliData.SIZE_LIST, DeliData.SIZE_DRINK_PROMPT);
 
         //Add parameter
         newDrink.setName("Drink " + (current.getItemCount("drink") + 1));
-        addItemParameter(newDrink, sizeSelection, DeliData.INVALID_SIZE_INPUT, sizes, newDrink::setSize);
+        addItemParameter(newDrink, sizeSelection, DeliData.INVALID_SIZE_INPUT, DeliData.SIZE_LIST, newDrink::setSize);
 
         //Add the final drink to our order, then send us back to the order menu
         current.addItem(newDrink);
@@ -169,24 +152,24 @@ public class Menu  {
 
     }
 
-    private static String generateOrderPrompt(List<String> items, String initialPrompt) {
+    private static String generateOrderPrompt(String[] itemNames, String initialPrompt) {
         StringBuilder output = new StringBuilder(initialPrompt + "\n");
-        for (var i = 0; i < items.size(); i++) {
-            String toAppend = ItemFormatter.format(items.get(i));
+        for (var i = 0; i < itemNames.length; i++) {
+            String toAppend = ItemFormatter.format(itemNames[i]);
             output.append(i+1).append(" - ").append(toAppend).append("\n");
         }
         return output.toString();
     }
 
-    private static void addItemParameter(Item i, String prompt, String error, List<String> itemNames, Consumer<String> field) {
+    private static void addItemParameter(Item i, String prompt, String error, String[] itemNames, Consumer<String> field) {
         String userInput = getInput(prompt);
         boolean valid = false;
         do {
             try {
-                for (var j = 0; j < itemNames.size(); j++) {
+                for (var j = 0; j < itemNames.length; j++) {
                     if (Integer.parseInt(userInput.trim())-1 == j) {
                         valid = true;
-                        field.accept(itemNames.get(j));
+                        field.accept(itemNames[j]);
                         break;
                     }
                 }
@@ -198,10 +181,10 @@ public class Menu  {
         } while (!valid);
     }
 
-    private static void addListOfSandwichItems(Sandwich s, String prompt, String itemType, List<String> itemNames) {
+    private static void addListOfSandwichItems(Sandwich s, String prompt, String itemType, String[] itemNames) {
         String userInput = getInput(prompt);
         boolean valid = false;
-        if (userInput.toLowerCase().contains("skip")) {
+        if (userInput.toLowerCase().contains("skip") || userInput.isBlank()) {
             System.out.println("Skipping " + itemType + " selection.");
             return;
         }
@@ -211,15 +194,15 @@ public class Menu  {
             String[] tokens = userInput.split(",");
             try {
                 for (String token : tokens) {
-                    for (var j = 0; j < itemNames.size(); j++) {
+                    for (var j = 0; j < itemNames.length; j++) {
                         if (Integer.parseInt(token.trim()) - 1 == j) {
                             valid = true;
                             switch (itemType.toLowerCase()) {
-                                case "meat"     -> s.setMeat(itemNames.get(j), true);
-                                case "cheese"   -> s.setCheese(itemNames.get(j), true);
-                                case "topping"  -> s.setTopping(itemNames.get(j), true);
-                                case "sauce"    -> s.setSauce(itemNames.get(j), true);
-                                case "extra"    -> s.setExtra(itemNames.get(j), true);
+                                case "meat"     -> s.setMeat(itemNames[j], true);
+                                case "cheese"   -> s.setCheese(itemNames[j], true);
+                                case "topping"  -> s.setTopping(itemNames[j], true);
+                                case "sauce"    -> s.setSauce(itemNames[j], true);
+                                case "extra"    -> s.setExtra(itemNames[j], true);
                                 default         -> throw new InputMismatchException(DeliData.INVALID_SANDWICH_INPUT);
                             }
                         }
