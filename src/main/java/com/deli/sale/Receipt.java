@@ -4,7 +4,7 @@ import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
 
-public class Receipt {
+public abstract class Receipt {
     private Receipt(){}
 
     public static void writeOrder(Order toWrite) throws IOException {
