@@ -73,8 +73,19 @@ public abstract class DeliData {
     public static final String[] EXTRA_LIST = {"meat", "cheese", "topping", "sauce", "toasted"};
     
     //MENU DISPLAY
-    public static final String MAIN_MENU = "main menu test";
-    public static final String ORDER_MENU = "order menu test";
+    public static final String MAIN_MENU =  """
+            1 - create new order
+            0 - EXIT
+            """;;
+    public static final String ORDER_MENU = """
+            1 - display order
+            2 - add sandwich
+            3 - add side item
+            4 - add drink
+            5 - checkout
+            6 - cancel order
+            0 - EXIT
+            """;
     public static final String EXIT_MENU = "i am devastated to hear this goodbye everybody";
     
     //MENU PROMPTS
@@ -91,9 +102,10 @@ public abstract class DeliData {
 
     //MENU ERRORS
     public static final String INVALID_MENU_INPUT = "Invalid menu input!";
-    public static final String INVALID_SIZE_INPUT = "Please enter \"Small\", \"Medium\", or \"Large\".";
+    public static final String INVALID_SIZE_INPUT = "Please enter a valid size input!";
     public static final String INVALID_BREAD_INPUT = "pick right bread";
     public static final String INVALID_SANDWICH_INPUT = "Please enter ingredient numbers separated with commas!";
     public static final String INVALID_SIDE_INPUT = "that's not chips";
     public static final String CANCEL_ORDER_PROMPT = "ok damn";
+    public static final String EMPTY_ORDER_PROMPT = "No items currently in order.";
 }

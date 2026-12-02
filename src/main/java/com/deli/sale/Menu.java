@@ -33,7 +33,7 @@ public class Menu  {
         do {
             switch (state) {
                 case HOME -> {
-                    userInput = getInputFromConsole(DeliData.MAIN_MENU);
+                    userInput = getInput(DeliData.MAIN_MENU);
                     try {
                         command = Integer.parseInt(userInput);
                         switch (command) {
@@ -50,11 +50,11 @@ public class Menu  {
                     }
                 }
                 case ORDER -> {
-                    userInput = getInputFromConsole(DeliData.ORDER_MENU);
+                    userInput = getInput(DeliData.ORDER_MENU);
                     try {
                         command = Integer.parseInt(userInput);
                         switch (command) {
-                            case 1 ->   current.display(false);
+                            case 1 ->   current.display(true);
                             case 2 ->   state = MenuState.SANDWICH;
                             case 3 ->   state = MenuState.SIDE;
                             case 4 ->   state = MenuState.DRINK;
@@ -179,7 +179,7 @@ public class Menu  {
     }
 
     private static void addItemParameter(Item i, String prompt, String error, List<String> itemNames, Consumer<String> field) {
-        String userInput = getInputFromConsole(prompt);
+        String userInput = getInput(prompt);
         boolean valid = false;
         do {
             try {
@@ -193,13 +193,13 @@ public class Menu  {
             } catch (IllegalArgumentException e) {
                 System.out.println(error);
                 if (DEBUG) e.printStackTrace();
-                userInput = getInputFromConsole(prompt);
+                userInput = getInput(prompt);
             }
         } while (!valid);
     }
 
     private static void addListOfSandwichItems(Sandwich s, String prompt, String itemType, List<String> itemNames) {
-        String userInput = getInputFromConsole(prompt);
+        String userInput = getInput(prompt);
         boolean valid = false;
         if (userInput.toLowerCase().contains("skip")) {
             System.out.println("Skipping " + itemType + " selection.");
@@ -228,7 +228,7 @@ public class Menu  {
             } catch (Exception e) {
                 System.out.println(DeliData.INVALID_SANDWICH_INPUT);
                 if (DEBUG) e.printStackTrace();
-                userInput = getInputFromConsole(prompt);
+                userInput = getInput(prompt);
             }
         } while (!valid);
     }
@@ -238,7 +238,7 @@ public class Menu  {
         s.close();
     }
 
-    private static String getInputFromConsole(String display) {
+    private static String getInput(String display) {
         System.out.println(display);
         return s.nextLine().trim();
     }

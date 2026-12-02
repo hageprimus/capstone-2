@@ -3,6 +3,7 @@ package com.deli.food;
 import com.deli.data.*;
 import java.math.BigDecimal;
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class Sandwich extends Item {
     private String bread;
@@ -38,12 +39,20 @@ public class Sandwich extends Item {
         this.bread = bread;
     }
 
+    public List<String> getMeats() {
+        return meats.keySet().stream().filter(meats::get).collect(Collectors.toCollection(ArrayList::new));
+    }
+
     public boolean getMeat(String itemName) {
         return meats.get(itemName);
     }
 
     public void setMeat(String itemName, boolean flag) {
         meats.replace(itemName, flag);
+    }
+
+    public List<String> getCheeses() {
+        return cheeses.keySet().stream().filter(cheeses::get).collect(Collectors.toCollection(ArrayList::new));
     }
 
     public boolean getCheese(String itemName) {
@@ -54,12 +63,20 @@ public class Sandwich extends Item {
         cheeses.replace(itemName, flag);
     }
 
+    public List<String> getToppings() {
+        return toppings.keySet().stream().filter(toppings::get).collect(Collectors.toCollection(ArrayList::new));
+    }
+
     public boolean getTopping(String itemName) {
         return toppings.get(itemName);
     }
 
     public void setTopping(String itemName, boolean flag) {
         toppings.replace(itemName, flag);
+    }
+
+    public List<String> getSauces() {
+        return sauces.keySet().stream().filter(sauces::get).collect(Collectors.toCollection(ArrayList::new));
     }
 
     public boolean getSauce(String itemName) {
@@ -70,6 +87,10 @@ public class Sandwich extends Item {
         sauces.replace(itemName, flag);
     }
 
+    public List<String> getExtras() {
+        return extras.keySet().stream().filter(extras::get).collect(Collectors.toCollection(ArrayList::new));
+    }
+    
     public boolean getExtra(String itemName) {
         return extras.get(itemName);
     }

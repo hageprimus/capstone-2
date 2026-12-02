@@ -1,6 +1,6 @@
 package com.deli.sale;
 
-import com.deli.data.ItemFormatter;
+import com.deli.data.*;
 import com.deli.food.*;
 
 import java.math.BigDecimal;
@@ -44,16 +44,37 @@ public class Order {
      * @param showPrice Define whether to show the actual current price of that item in the display or not.
      */
     public void display(boolean showPrice) {
-        StringBuilder output = new StringBuilder();
-        for (Item i : items) {
-            String price = " - " +(showPrice ? i.getPrice().toString() : "");
-            output.append(ItemFormatter.format(i.getName())).append(price);
-            if (i instanceof Sandwich) {
+        //If our order is empty, display a special prompt for that, otherwise, begin building order string
+        String empty = items.isEmpty() ? DeliData.EMPTY_ORDER_PROMPT : "";
+        StringBuilder output = new StringBuilder(empty);
 
-            } else {
-                output.append("\n");
+        //Iterate through all items and format their name and price appropriately
+        for (Item i : items) {
+            //NAME
+            output.append(ItemFormatter.format(i.getName()));
+
+            //SIZE
+            String size = i.getSize().isBlank() ? "" : " - " + ItemFormatter.format(i.getSize());
+            output.append(size);
+
+            //Sandwiches have a lot of stuff so they have their own special block
+            if (i instanceof Sandwich) {
+                String meatList = ((Sandwich) i).getMeats().stream().reduce(new StringBuilder(), (sb, s) -> sb.append(ItemFormatter.format(s)).append(", "), StringBuilder::append).toString();
+                String cheeseList = ((Sandwich) i).getCheeses().stream().reduce(new StringBuilder(), (sb, s) -> sb.append(ItemFormatter.format(s)).append(", "), StringBuilder::append).toString();
+                String toppingList = ((Sandwich) i).getToppings().stream().reduce(new StringBuilder(), (sb, s) -> sb.append(ItemFormatter.format(s)).append(", "), StringBuilder::append).toString();
+                String sauceList = ((Sandwich) i).getSauces().stream().reduce(new StringBuilder(), (sb, s) -> sb.append(ItemFormatter.format(s)).append(", "), StringBuilder::append).toString();
+                String extraList = ((Sandwich) i).getExtras().stream().reduce(new StringBuilder(), (sb, s) -> sb.append(ItemFormatter.format(s)).append(", "), StringBuilder::append).toString();
+                String fullList = (meatList + cheeseList + toppingList + sauceList + extraList);
+                String trimmedList = fullList.substring(0, fullList.length() - 2);  //The last two characters should always be ", " so we can cut them off
+                output.append(" - [").append(trimmedList).append("]");
             }
+
+            //PRICE
+            String price = i.getPrice().compareTo(BigDecimal.ZERO) == 0 ? "FREE" : String.format("$%.2f", i.getPrice());
+            String priceOutput = (showPrice ? " - " + price : "");
+            output.append(priceOutput).append("\n");
         }
+        //Print the output (duh)
         System.out.println(output);
     }
 
