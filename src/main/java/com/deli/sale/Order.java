@@ -1,5 +1,6 @@
 package com.deli.sale;
 
+import com.deli.data.ItemFormatter;
 import com.deli.food.*;
 
 import java.math.BigDecimal;
@@ -21,7 +22,10 @@ public class Order {
         return time;
     }
 
-    //TODO: find a better way to do this that isn't so brittle
+    /**
+     * Returns the count of all {@link Item}s in the list {@code items} that match the given class type.
+     * @param itemType The {@link Item} class type to search for.
+     */
     public int getItemCount(String itemType) {
         return switch (itemType.toLowerCase()) {
             case "sandwich" -> (int) items.stream().filter(i -> i instanceof Sandwich).count();
@@ -35,20 +39,36 @@ public class Order {
         items.add(i);
     }
 
-    //TODO: format order output for menu
+    /**
+     * Iterates through all {@link Item}s in the list {@code items} and formats their data in a way that is neatly displayable.
+     * @param showPrice Define whether to show the actual current price of that item in the display or not.
+     */
     public void display(boolean showPrice) {
         StringBuilder output = new StringBuilder();
         for (Item i : items) {
-            String price = (showPrice ? i.getPrice().toString() : "") + "\n";
-            output.append(i.getName()).append(price);
+            String price = " - " +(showPrice ? i.getPrice().toString() : "");
+            output.append(ItemFormatter.format(i.getName())).append(price);
+            if (i instanceof Sandwich) {
+
+            } else {
+                output.append("\n");
+            }
         }
         System.out.println(output);
     }
 
+    /**
+     * Get the total price of this {@code Order}.
+     * @return Returns the sum of the {@link Item#getPrice()} methods of every Item in the {@code Order}'s list.
+     */
     public BigDecimal getPrice() {
         return items.stream().reduce(BigDecimal.ZERO, (sum, i) -> sum.add(i.getPrice()), BigDecimal::add);
     }
 
+    /**
+     * Generate an output string that can be printed to an external receipt file.
+     * @return Returns the concatenated output of the {@link Item#toReceipt()} methods of every Item in this {@code Order}'s list.
+     */
     public String toReceipt() {
         //Sort all items by internal "priority"
         //Places sandwiches first, then sides, then drinks
