@@ -102,24 +102,18 @@ public class Sandwich extends Item {
 
     @Override
     public BigDecimal getPrice() {
-        BigDecimal finalPrice = BigDecimal.ZERO;
         try {
             DeliData.SandwichPrices value = DeliData.SandwichPrices.valueOf(getSize().toUpperCase());
-            finalPrice = BigDecimal.valueOf(value.getBase());
-            for (String meat : meats.keySet()) {
-                if (meats.get(meat)) finalPrice = finalPrice.add(BigDecimal.valueOf(value.getMeat()));
-            }
-            if (getExtra("meat")) finalPrice = finalPrice.add(BigDecimal.valueOf(value.getExtraMeat()));
-            for (String cheese : cheeses.keySet()) {
-                if (cheeses.get(cheese)) finalPrice = finalPrice.add(BigDecimal.valueOf(value.getCheese()));
-            }
-            if (getExtra("cheese")) finalPrice = finalPrice.add(BigDecimal.valueOf(value.getExtraCheese()));
-            return finalPrice;
+            BigDecimal meatPrice = BigDecimal.valueOf(meats.keySet().stream().filter(meats::get).count()).multiply(BigDecimal.valueOf(value.getMeat()));
+            BigDecimal extraMeatPrice = getExtra("meat") ? (BigDecimal.valueOf(value.getExtraMeat())) : BigDecimal.ZERO;
+            BigDecimal cheesePrice = BigDecimal.valueOf(cheeses.keySet().stream().filter(cheeses::get).count()).multiply(BigDecimal.valueOf(value.getCheese()));
+            BigDecimal extraCheesePrice = getExtra("cheese") ? (BigDecimal.valueOf(value.getExtraCheese())) : BigDecimal.ZERO;
+            return BigDecimal.valueOf(value.getBase()).add(meatPrice).add(extraMeatPrice).add(cheesePrice).add(extraCheesePrice);
         } catch (IllegalArgumentException e) {
             System.out.println("Invalid size data for sandwich " + this);
             e.printStackTrace();
         }
-        return finalPrice;
+        return BigDecimal.ZERO;
     }
 
     @Override
