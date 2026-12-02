@@ -16,7 +16,7 @@ public abstract class ItemFormatter {
             case "topping" ->           "Extra free toppings";
             case "sauce" ->             "Extra sauce";
             case "toasted" ->           "Toasted sandwich";
-            default -> toFormat.substring(0, 1).toUpperCase() + toFormat.substring(1);
+            default ->                  toFormat.substring(0, 1).toUpperCase() + toFormat.substring(1);
         };
     }
 }

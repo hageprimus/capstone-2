@@ -1,6 +1,6 @@
 package com.deli;
 
-public class DeliData {
+public abstract class DeliData {
     private DeliData(){}
 
     //INGREDIENT LISTS

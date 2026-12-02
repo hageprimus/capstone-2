@@ -7,8 +7,8 @@ import java.util.Comparator;
 import java.util.List;
 
 public class Order {
-    private List<Item> items;
-    private LocalDateTime time;
+    private final List<Item> items;
+    private final LocalDateTime time;
 
     public Order() {
         items = new ArrayList<>();
@@ -21,12 +21,12 @@ public class Order {
 
     //TODO: find a better way to do this that isn't so brittle
     public int getItemCount(String itemType) {
-        switch (itemType.toLowerCase()) {
-            case "sandwich" -> {return (int) items.stream().filter(i -> i instanceof Sandwich).count();}
-            case "side"     -> {return (int) items.stream().filter(i -> i instanceof Side).count();}
-            case "drink"    -> {return (int) items.stream().filter(i -> i instanceof Drink).count();}
-            default         -> {return 0;}
-        }
+        return switch (itemType.toLowerCase()) {
+            case "sandwich" -> (int) items.stream().filter(i -> i instanceof Sandwich).count();
+            case "side"     -> (int) items.stream().filter(i -> i instanceof Side).count();
+            case "drink"    -> (int) items.stream().filter(i -> i instanceof Drink).count();
+            default         -> 0;
+        };
     }
 
     public void addItem(Item i) {

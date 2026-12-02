@@ -2,11 +2,16 @@ package com.deli.food;
 
 import java.math.BigDecimal;
 
-public abstract class Side implements Item {
+public class Side implements Item {
     private String name;
     private BigDecimal price;
 
     private static final int PRIORITY = 1;
+
+    public Side() {
+        this.name = "";
+        this.price = BigDecimal.ZERO;
+    }
 
     public Side(String name, BigDecimal price) {
         this.name = name;

@@ -125,7 +125,7 @@ public class Menu  {
 
     private static void addSide() {
         //Initialize new side
-        Side newSide = null;
+        Side newSide = new Side();
 
         //Get lists of parameters
         //TODO: add multiple types of chips?
@@ -133,27 +133,7 @@ public class Menu  {
 
         //Create selection prompts
         String sideSelection = generateOrderPrompt(sides, DeliData.SIDE_PROMPT);
-        boolean valid = false;
-        do {
-            String userInput = getInputFromConsole(sideSelection);
-            try {
-                for (var i = 0; i < sides.size(); i++) {
-                    if (Integer.parseInt(userInput.trim())-1 == i) {
-                        valid = true;
-                        switch (sides.get(i)) {
-                            case "chips" -> newSide = new Chips("Potato chips");
-                            case "au jus" -> newSide = new Sauce("Au jus", BigDecimal.ZERO);
-                            case "salsa" -> newSide = new Sauce("Pico de gallo", BigDecimal.ZERO);
-                        }
-                        break;
-                    }
-                }
-            } catch (IllegalArgumentException e) {
-                System.out.println(DeliData.INVALID_SIDE_INPUT);
-                if (DEBUG) e.printStackTrace();
-                userInput = getInputFromConsole(sideSelection);
-            }
-        } while (!valid);
+        addItemParameter(newSide, sideSelection, DeliData.INVALID_BREAD_INPUT, sides, newSide::setName);
 
         //Add the final side to our order, then send us back to the order menu
         current.addItem(newSide);

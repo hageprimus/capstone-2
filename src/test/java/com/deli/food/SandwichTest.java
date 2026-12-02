@@ -14,9 +14,9 @@ class SandwichTest {
         test.setBread("rye");
         test.setMeat("bacon", true);
         test.setMeat("chicken", true);
-        test.setExtraMeat(true);
+        test.setExtra("meat", true);
         test.setCheese("american", true);
-        test.setExtraCheese(true);
+        test.setExtra("cheese", true);
         test.setTopping("lettuce", true);
         test.setTopping("tomato", true);
         test.setSauce("mayo", true);
