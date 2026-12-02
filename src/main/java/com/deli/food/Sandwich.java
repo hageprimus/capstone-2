@@ -4,8 +4,7 @@ import com.deli.data.*;
 import java.math.BigDecimal;
 import java.util.*;
 
-public class Sandwich implements Item {
-    private String name;
+public class Sandwich extends Item {
     private String size;
     private String bread;
     private final Map<String, Boolean> meats;
@@ -15,7 +14,7 @@ public class Sandwich implements Item {
     private final Map<String, Boolean> extras;
 
     public Sandwich() {
-        this.name = "";
+        super();
         this.size = "";
         this.bread = "";
         this.meats = mapInitializer(DeliData.MEAT_LIST);
@@ -33,14 +32,6 @@ public class Sandwich implements Item {
     }
 
     //region Getters/Setters
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
     public String getSize() {
         return size;
     }

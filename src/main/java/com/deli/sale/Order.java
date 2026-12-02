@@ -1,6 +1,8 @@
 package com.deli.sale;
 
 import com.deli.food.*;
+
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -34,18 +36,26 @@ public class Order {
     }
 
     //TODO: format order output for menu
-    public void display() {
-        for (Item i : items) System.out.println(i.toReceipt());
+    public void display(boolean showPrice) {
+        StringBuilder output = new StringBuilder();
+        for (Item i : items) {
+            String price = (showPrice ? i.getPrice().toString() : "") + "\n";
+            output.append(i.getName()).append(price);
+        }
+        System.out.println(output);
     }
 
-    //TODO: format order output for receipt
+    public BigDecimal getPrice() {
+        return items.stream().reduce(BigDecimal.ZERO, (sum, i) -> sum.add(i.getPrice()), BigDecimal::add);
+    }
+
     public String toReceipt() {
-        StringBuilder output = new StringBuilder();
-        items.sort(Comparator.comparing(Item::getPriority));    //Sort all items by internal priority
-        for (Item i : items) {
-            output.append(toReceipt()).append("\n");
-        }
-        return output.toString();
+        //Sort all items by internal "priority"
+        //Places sandwiches first, then sides, then drinks
+        items.sort(Comparator.comparing(Item::getPriority));
+
+        //Use a stream to combine all receipt outputs from each item into one output
+        return items.stream().reduce(new StringBuilder(), (output, i) -> output.append(i.toReceipt()).append("\n"), StringBuilder::append).toString();
     }
 
     @Override
@@ -56,5 +66,4 @@ public class Order {
                 ", time=" + time +
                 '}';
     }
-
 }

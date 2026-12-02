@@ -4,25 +4,16 @@ import com.deli.data.DeliData;
 
 import java.math.BigDecimal;
 
-public class Drink implements Item {
-    private String name;
+public class Drink extends Item {
     private String size;
     private static final int PRIORITY = 2;
 
     public Drink() {
-        this.name = "";
+        super();
         this.size = "";
     }
 
     //region Getters/Setters
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
     public String getSize() {
         return size;
     }

@@ -2,29 +2,18 @@ package com.deli.food;
 
 import java.math.BigDecimal;
 
-public class Side implements Item {
-    private String name;
+public class Side extends Item {
     private BigDecimal price;
     private static final int PRIORITY = 1;
 
     public Side() {
-        this.name = "";
+        super();
         this.price = BigDecimal.ZERO;
-    }
-
-    //region Getters/Setters
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
     }
 
     public void setPrice(BigDecimal price) {
         this.price = price;
     }
-    //endregion
 
     @Override
     public BigDecimal getPrice() {

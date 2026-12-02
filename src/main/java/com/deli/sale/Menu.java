@@ -54,7 +54,7 @@ public class Menu  {
                     try {
                         command = Integer.parseInt(userInput);
                         switch (command) {
-                            case 1 ->   current.display();
+                            case 1 ->   current.display(false);
                             case 2 ->   state = MenuState.SANDWICH;
                             case 3 ->   state = MenuState.SIDE;
                             case 4 ->   state = MenuState.DRINK;
