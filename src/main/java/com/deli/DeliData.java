@@ -3,6 +3,10 @@ package com.deli;
 public abstract class DeliData {
     private DeliData(){}
 
+    //PRICES (most prices are defined in class private enums)
+    //TODO: consider changing that fact?
+    public static final double CHIPS_PRICE = 1.50;
+
     //INGREDIENT LISTS
     public static final String[] SIZE_LIST = {"small", "medium", "large"};
     public static final String[] SIDE_LIST = {"chips", "au jus", "salsa"};

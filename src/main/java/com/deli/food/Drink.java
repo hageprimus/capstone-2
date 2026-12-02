@@ -3,6 +3,15 @@ package com.deli.food;
 import java.math.BigDecimal;
 
 public class Drink implements Item {
+    private String name;
+    private String size;
+    private static final int PRIORITY = 2;
+
+    public Drink() {
+        this.name = "";
+        this.size = "";
+    }
+
     private enum Price {
         SMALL(2.00),
         MEDIUM(2.50),
@@ -11,21 +20,12 @@ public class Drink implements Item {
         private final double price;
 
         Price(double price) {
-            this.price = price; 
+            this.price = price;
         }
 
         public double getPrice() {
             return price;
         }
-    }
-
-    private String name;
-    private String size;
-    private static final int PRIORITY = 2;
-
-    public Drink() {
-        this.name = "";
-        this.size = "";
     }
 
     //region Getters/Setters

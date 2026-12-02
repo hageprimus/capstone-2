@@ -135,6 +135,13 @@ public class Menu  {
         String sideSelection = generateOrderPrompt(sides, DeliData.SIDE_PROMPT);
         addItemParameter(newSide, sideSelection, DeliData.INVALID_BREAD_INPUT, sides, newSide::setName);
 
+        //Set price if necessary
+        //This is a switch statement to make it easily extendable
+        switch (newSide.getName().toLowerCase()) {
+            case "chips"    -> newSide.setPrice(BigDecimal.valueOf(DeliData.CHIPS_PRICE));
+            default         -> newSide.setPrice(BigDecimal.ZERO);
+        }
+
         //Add the final side to our order, then send us back to the order menu
         current.addItem(newSide);
         state = MenuState.ORDER;
