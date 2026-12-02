@@ -1,0 +1,40 @@
+package com.deli;
+
+public class DeliData {
+    private DeliData(){}
+
+    //INGREDIENT LISTS
+    public static final String[] SIZE_LIST = {"small", "medium", "large"};
+    public static final String[] SIDE_LIST = {"chips", "au jus", "salsa"};
+    public static final String[] BREAD_LIST = {"white", "wheat", "rye", "wrap"};
+    public static final String[] MEAT_LIST = {"steak", "ham", "salami", "beef", "chicken", "bacon"};
+    public static final String[] CHEESE_LIST = {"american", "provolone", "cheddar", "swiss"};
+    public static final String[] TOPPING_LIST = {"lettuce", "pepper", "onion", "tomato", "jalapeno", "cucumber", "pickle", "guacamole", "mushroom"};
+    public static final String[] SAUCE_LIST = {"mayo", "mustard", "ketchup", "italian", "thousand", "vinaigrette"};
+    public static final String[] EXTRA_LIST = {"meat", "cheese", "topping", "sauce", "toasted"};
+    
+    //MENU DISPLAY
+    public static final String MAIN_MENU = "main menu test";
+    public static final String ORDER_MENU = "order menu test";
+    public static final String EXIT_MENU = "i am devastated to hear this goodbye everybody";
+    
+    //MENU PROMPTS
+    public static final String SIZE_SANDWICH_PROMPT = "how big";
+    public static final String BREAD_PROMPT  = "bread";
+    public static final String MEAT_PROMPT = "meat";
+    public static final String CHEESE_PROMPT = "cheese";
+    public static final String TOPPING_PROMPT = "topping";
+    public static final String SAUCE_PROMPT  = "sauce";
+    public static final String EXTRAS_PROMPT = "extras";
+    public static final String SIZE_DRINK_PROMPT = "";
+    public static final String NAME_DRINK_PROMPT  = "";
+    public static final String SIDE_PROMPT  = "";
+
+    //MENU ERRORS
+    public static final String INVALID_MENU_INPUT = "Invalid menu input!";
+    public static final String INVALID_SIZE_INPUT = "Please enter \"Small\", \"Medium\", or \"Large\".";
+    public static final String INVALID_BREAD_INPUT = "pick right bread";
+    public static final String INVALID_SANDWICH_INPUT = "Please enter ingredient numbers separated with commas!";
+    public static final String INVALID_SIDE_INPUT = "that's not chips";
+    public static final String CANCEL_ORDER_PROMPT = "ok damn";
+}
