@@ -8,6 +8,9 @@ deli offerings if necessary.
 ## Features
 * Self-populating menu interface based on shared food data
 * Allows the user extensive customization of their preferred order
+    * Add individual items
+    * Customizable sandwich toppings
+    * Can remove items on incomplete order or modify existing sandwiches
 * Can output a well-formatted receipt file containing order data
 
 ## How To Use
