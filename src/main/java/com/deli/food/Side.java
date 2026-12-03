@@ -13,6 +13,10 @@ public class Side extends Item {
         this.price = BigDecimal.ZERO;
     }
 
+    @Override
+    //Sides do not have a size, so override this method to prevent setting this field
+    public void setSize(String size) {}
+
     public void setPrice(BigDecimal price) {
         this.price = price;
     }
