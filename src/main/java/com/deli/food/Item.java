@@ -15,6 +15,12 @@ public abstract class Item implements Comparable<Item> {
         this.priority = priority;
     }
 
+    public Item(String name, String size, int priority) {
+        this.name = name;
+        this.size = size;
+        this.priority = priority;
+    }
+
     //region Getters/Setters
     public String getName() {
         return name;

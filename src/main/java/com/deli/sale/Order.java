@@ -65,7 +65,7 @@ public class Order {
         int displayIndex = 1;
         for (Item i : items) {
             //INDEX
-            if (showIndex) output.append(displayIndex).append(": ");
+            if (showIndex) output.append(displayIndex).append(" - ");
             displayIndex++;
 
             //ITEM
@@ -76,6 +76,7 @@ public class Order {
             if (showPrice) output.append(" - ").append(price);
             output.append("\n");
         }
+
         //Print the output
         System.out.println(output);
     }

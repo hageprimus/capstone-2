@@ -2,6 +2,7 @@ package com.deli.sale;
 
 import com.deli.data.*;
 import com.deli.food.*;
+import com.deli.food.signature.*;
 
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -25,6 +26,7 @@ public abstract class Menu  {
         HOME,
         ORDER,
         SANDWICH,
+        SIGNATURE,
         SIDE,
         DRINK,
         MODIFY,
@@ -69,11 +71,12 @@ public abstract class Menu  {
                         switch (command) {
                             case 1 ->   current.display(false, false);
                             case 2 ->   state = MenuState.SANDWICH;
-                            case 3 ->   state = MenuState.SIDE;
-                            case 4 ->   state = MenuState.DRINK;
-                            case 5 ->   state = MenuState.MODIFY;
-                            case 6 ->   state = MenuState.CHECKOUT;
-                            case 7 ->   {
+                            case 3 ->   state = MenuState.SIGNATURE;
+                            case 4 ->   state = MenuState.SIDE;
+                            case 5 ->   state = MenuState.DRINK;
+                            case 6 ->   state = MenuState.MODIFY;
+                            case 7 ->   state = MenuState.CHECKOUT;
+                            case 8 ->   {
                                 System.out.println(DeliData.CANCEL_ORDER_PROMPT);
                                 current = new Order();
                                 state = MenuState.HOME;
@@ -90,6 +93,7 @@ public abstract class Menu  {
                     }
                 }
                 case SANDWICH -> addSandwich();
+                case SIGNATURE -> addSignatureSandwich();
                 case SIDE -> addSide();
                 case DRINK -> addDrink();
                 case MODIFY -> {
@@ -126,9 +130,9 @@ public abstract class Menu  {
      * The user must supply a comma-separated input for the parameters stored in {@link HashMap}s inside {@link Sandwich}.
      * User input is repeated until a valid input is received.
      */
-    private static void addSandwich() {
-        //Make new sandwich
-        Sandwich newSand = new Sandwich();
+    private static void addSandwich(Sandwich... s) {
+        //Make new sandwich, or use one passed into this method (for signatures)
+        Sandwich newSand = s.length > 0 ? s[0] : new Sandwich();
 
         //Create selection prompts
         String meatSelection = generatePrompt(DeliData.MEAT_LIST, DeliData.MEAT_PROMPT);
@@ -139,7 +143,7 @@ public abstract class Menu  {
 
         //Prompt user to build sandwich
         //NAME
-        newSand.setName("Sandwich " + (current.getItemCount("sandwich") + 1));
+        if (!newSand.isSignature()) newSand.setName("Sandwich " + (current.getItemCount("sandwich") + 1));
         addItemParameter(newSand, SIZE_SANDWICH_SELECTION, DeliData.INVALID_SIZE_INPUT, DeliData.SIZE_LIST, newSand::setSize);
         addItemParameter(newSand, BREAD_SELECTION, DeliData.INVALID_BREAD_INPUT, DeliData.BREAD_LIST, newSand::setBread);
         addListOfSandwichItems(newSand, meatSelection, "meat", DeliData.MEAT_LIST);
@@ -152,6 +156,89 @@ public abstract class Menu  {
         current.addItem(newSand);
         state = MenuState.ORDER;
     }
+
+    /**
+     * Adds a new signature {@link Sandwich} to the {@code current} {@link Order}.
+     * All menu fields are automatically populated based on the lists of possible sandwiches in {@link DeliData}.
+     * User input is repeated until a valid input is received.
+     */
+    //This was added pretty late and this functionality is pretty brittle compared to the rest of the implementation, unfortunately
+    private static void addSignatureSandwich() {
+        //Make new sandwich
+        Sandwich newSand = null;
+        String sandType = "";
+
+        //Generate menu that displays the default ingredients on each signature sandwich
+        String[] sigList = DeliData.SIGNATURE_LIST;
+        StringBuilder output = new StringBuilder(DeliData.SIGNATURE_PROMPT + "\n");
+        for (var i = 0; i < sigList.length; i++) {
+            Sandwich temp = getSignatureSandwich(sigList[i]);
+            output.append(i+1).append(" - ").append(temp).append("\n");
+        }
+        String signatureSelection = output.toString();
+
+        //Prompt user to pick a sandwich
+        boolean validSand = false;
+        do {
+            String userInput = getInput(signatureSelection);
+            try {
+                for (var j = 0; j < sigList.length; j++) {
+                    if (Integer.parseInt(userInput.trim())-1 == j) {
+                        validSand = true;
+                        sandType = sigList[j];
+                        newSand = getSignatureSandwich(sigList[j]);
+                        break;
+                    }
+                }
+            } catch (IllegalArgumentException e) {
+                System.out.println(DeliData.INVALID_MENU_INPUT);
+                if (DEBUG) e.printStackTrace();
+            }
+        } while (!validSand);
+
+        //Ask the user if they would like to add more to this signature sandwich, otherwise, just set the size
+        assert newSand != null;
+        boolean validMod = false;
+        do {
+            String userInput = getInput(DeliData.MODIFY_SIGNATURE_PROMPT);
+            if (userInput.equalsIgnoreCase("y") || userInput.equalsIgnoreCase("n")) {
+                if (userInput.equalsIgnoreCase("y")) {
+                    newSand.setModified();
+                    addSandwich(newSand);
+                } else {
+                    addItemParameter(newSand, SIZE_SANDWICH_SELECTION, DeliData.INVALID_SIZE_INPUT, DeliData.SIZE_LIST, newSand::setSize);
+                    current.addItem(newSand);
+                }
+                validMod = true;
+            }
+
+        } while (!validMod);
+
+        //If it's a French dip, automatically add au jus to the order
+        if (sandType.equalsIgnoreCase("dip")) {
+            Side jus = new Side();
+            jus.setName("au jus");
+            current.addItem(jus);
+        }
+
+        //Return to the order menu
+        state = MenuState.ORDER;
+    }
+
+    /**
+     * Helper method for creating a new signature {@link Sandwich} based on the given {@link String} type.
+     * @param type The type of signature {@link Sandwich} to create. Throws an exception if the type is not found in the list.
+     */
+    private static Sandwich getSignatureSandwich(String type) {
+        return switch (type) {
+            case "blt" ->            new BLT();
+            case "cheesesteak" ->    new Cheesesteak();
+            case "chopped" ->        new ChoppedCheese();
+            case "dip" ->            new FrenchDip();
+            default -> throw new IllegalStateException(DeliData.INVALID_SANDWICH_INPUT);
+        };
+    }
+
 
     /**
      * Adds a new {@link Side} to the {@code current} {@link Order}.
@@ -293,6 +380,9 @@ public abstract class Menu  {
         String[] itemNames = new String[itemList.size()];
         itemNames = itemList.toArray(itemNames);
 
+        //If this is a signature sandwich, note that it was modified
+        s.setModified();
+
         //Modify the selected category
         if (category.equalsIgnoreCase("sizes") || category.equalsIgnoreCase("breads")) {
             //Handle these separately, or else the user would see the menu for these parameters twice
@@ -300,6 +390,8 @@ public abstract class Menu  {
                 case "sizes" ->     addItemParameter(s, SIZE_SANDWICH_SELECTION, DeliData.INVALID_SIZE_INPUT, DeliData.SIZE_LIST, s::setSize);
                 case "breads" ->    addItemParameter(s, BREAD_SELECTION, DeliData.INVALID_BREAD_INPUT, DeliData.BREAD_LIST, s::setBread);
             }
+        } else if (itemList.isEmpty()) {
+            System.out.println(DeliData.EMPTY_INGREDIENT_PROMPT);
         } else {
             String modifySelection = generatePrompt(itemNames, DeliData.MODIFY_INGREDIENT_PROMPT);
             boolean validMod = false;

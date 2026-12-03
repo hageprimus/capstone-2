@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 
 public class Sandwich extends Item {
     private String bread;
+    private final boolean isSignature;
     private final Map<String, Boolean> meats;
     private final Map<String, Boolean> cheeses;
     private final Map<String, Boolean> toppings;
@@ -16,6 +17,19 @@ public class Sandwich extends Item {
     public Sandwich() {
         super(0);
         this.bread = "";
+        this.isSignature = false;
+        this.meats = mapInitializer(DeliData.MEAT_LIST);
+        this.cheeses = mapInitializer(DeliData.CHEESE_LIST);
+        this.toppings = mapInitializer(DeliData.TOPPING_LIST);
+        this.sauces = mapInitializer(DeliData.SAUCE_LIST);
+        this.extras = mapInitializer(DeliData.EXTRA_LIST);
+    }
+
+    //Full constructor for signature sandwiches
+    public Sandwich(String name, String size, String bread, boolean isSignature) {
+        super(name, size, 0);
+        this.bread = bread;
+        this.isSignature = isSignature;
         this.meats = mapInitializer(DeliData.MEAT_LIST);
         this.cheeses = mapInitializer(DeliData.CHEESE_LIST);
         this.toppings = mapInitializer(DeliData.TOPPING_LIST);
@@ -37,6 +51,10 @@ public class Sandwich extends Item {
 
     public void setBread(String bread) {
         this.bread = bread;
+    }
+
+    public boolean isSignature() {
+        return isSignature;
     }
 
     public List<String> getMeats() {
@@ -99,6 +117,14 @@ public class Sandwich extends Item {
         extras.replace(itemName, flag);
     }
     //endregion
+
+    /**
+     * Helper method to flag a signature {@code Sandwich} as modified by a customer.
+     */
+    public void setModified() {
+        if (isSignature() && !getName().toLowerCase().contains("modified"))
+            setName(ItemFormatter.format(getName()) + " (modified)");
+    }
 
     @Override
     public BigDecimal getPrice() {

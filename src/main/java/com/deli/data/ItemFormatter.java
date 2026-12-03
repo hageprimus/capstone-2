@@ -13,6 +13,7 @@ public abstract class ItemFormatter {
             case "thousand" ->          "Thousand island dressing";
             case "vinaigrette" ->       "Red wine vinaigrette";
             case "pepper" ->            "Bell pepper";
+            case "whiz" ->              "Cheese whiz";
             case "meat" ->              "Extra meat";
             case "cheese" ->            "Extra cheese";
             case "topping" ->           "Extra free toppings";
@@ -25,6 +26,10 @@ public abstract class ItemFormatter {
             case "toppings" ->          "Modify free toppings";
             case "sauces" ->            "Modify sauces";
             case "extras" ->            "Modify extra addons";
+            case "blt" ->               "BLT";
+            case "cheesesteak" ->       "Philly cheesesteak";
+            case "chopped" ->           "Chopped cheese";
+            case "dip" ->               "French dip";
             default ->                  toFormat.substring(0, 1).toUpperCase() + toFormat.substring(1);
         };
     }

@@ -65,11 +65,12 @@ public abstract class DeliData {
 
     //INGREDIENT LISTS
     public static final String[] SANDWICH_LIST = {"sizes", "breads", "meats", "cheeses", "toppings", "sauces", "extras"};
+    public static final String[] SIGNATURE_LIST = {"blt", "cheesesteak", "chopped", "dip"};
     public static final String[] SIZE_LIST = {"small", "medium", "large"};
     public static final String[] SIDE_LIST = {"chips", "fruit", "au jus", "salsa"};
     public static final String[] BREAD_LIST = {"white", "wheat", "rye", "sourdough", "wrap"};
     public static final String[] MEAT_LIST = {"steak", "ham", "salami", "beef", "chicken", "bacon"};
-    public static final String[] CHEESE_LIST = {"american", "provolone", "cheddar", "swiss", "munster", "pepper jack"};
+    public static final String[] CHEESE_LIST = {"american", "provolone", "cheddar", "swiss", "munster", "pepper jack", "whiz"};
     public static final String[] TOPPING_LIST = {"lettuce", "tomato", "pepper", "onion", "jalapeno", "cucumber", "pickle", "mushroom", "greens"};
     public static final String[] DRINK_LIST = {"water", "tea", "coffee", "cola", "orange soda", "root beer"};
     public static final String[] SAUCE_LIST = {"mayo", "mustard", "ketchup", "italian", "thousand", "vinaigrette", "guacamole"};
@@ -83,11 +84,12 @@ public abstract class DeliData {
     public static final String ORDER_MENU = """
             1 - Display the current order.
             2 - Add a sandwich.
-            3 - Add a side item.
-            4 - Add a drink.
-            5 - Modify an item in the current order.
-            6 - Check out the current order.
-            7 - Cancel the current order.
+            3 - Add a signature sandwich with pre-defined ingredients.
+            4 - Add a side item.
+            5 - Add a drink.
+            6 - Modify an item in the current order.
+            7 - Check out the current order.
+            8 - Cancel the current order.
             0 - EXIT
             """;
     public static final String MODIFY_MENU = """
@@ -105,6 +107,7 @@ public abstract class DeliData {
     
     //MENU PROMPTS
     public static final String SIZE_SANDWICH_PROMPT = "Please select a size for your sandwich.";
+    public static final String SIGNATURE_PROMPT = "Please select a signature sandwich to add to your order.";
     public static final String BREAD_PROMPT  = "Please select the bread for your sandwich.";
     public static final String MEAT_PROMPT = """
         Please enter each meat that you would like on your sandwich, as a comma-separated list.
@@ -147,6 +150,11 @@ public abstract class DeliData {
         """;
     public static final String MODIFY_SANDWICH_PROMPT = "Please select which component of the sandwich to modify.";
     public static final String MODIFY_INGREDIENT_PROMPT = "Please select which specific ingredient or addon to remove from the sandwich.";
+    public static final String MODIFY_SIGNATURE_PROMPT = """
+        Press Y if you would like to modify this signature sandwich in more detail.
+        Press N if you would just like to select the size of the sandwich and continue your order.
+        """;
+
 
     //MENU ERRORS
     public static final String INVALID_MENU_INPUT = "Invalid menu input!";
@@ -155,6 +163,7 @@ public abstract class DeliData {
     public static final String INVALID_SANDWICH_INPUT = "Please enter ingredient numbers separated with commas!";
     public static final String INVALID_SIDE_INPUT = "Please enter a valid side input!";
     public static final String INVALID_DRINK_INPUT = "Please enter a valid drink input!";
+    public static final String EMPTY_INGREDIENT_PROMPT = "There are no ingredients or addons in this category on this sandwich.";
     public static final String CANCEL_ORDER_PROMPT = "Order has been cancelled and all items have been cleared.";
     public static final String EMPTY_ORDER_PROMPT = "No items currently in order.";
 
