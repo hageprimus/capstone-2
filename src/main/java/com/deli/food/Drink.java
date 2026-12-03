@@ -6,9 +6,7 @@ import com.deli.data.ItemFormatter;
 import java.math.BigDecimal;
 
 public class Drink extends Item {
-    private static final int PRIORITY = 2;
-
-    public Drink() {super();}
+    public Drink() {super(2);}
 
     @Override
     public BigDecimal getPrice() {
@@ -20,11 +18,6 @@ public class Drink extends Item {
             e.printStackTrace();
         }
         return BigDecimal.ZERO;
-    }
-
-    @Override
-    public int getPriority() {
-        return PRIORITY;
     }
 
     @Override

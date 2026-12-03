@@ -4,13 +4,15 @@ import com.deli.data.ItemFormatter;
 
 import java.math.BigDecimal;
 
-public abstract class Item {
+public abstract class Item implements Comparable<Item> {
     private String name;
     private String size;
+    private int priority;
 
-    public Item() {
+    public Item(int priority) {
         this.name = "";
         this.size = "";
+        this.priority = priority;
     }
 
     //region Getters/Setters
@@ -29,6 +31,14 @@ public abstract class Item {
     public void setSize(String size) {
         this.size = size;
     }
+
+    public int getPriority() {
+        return priority;
+    }
+
+    public void setPriority(int priority) {
+        this.priority = priority;
+    }
     //endregion
 
     /**
@@ -43,12 +53,15 @@ public abstract class Item {
      */
     public abstract String toReceipt();
 
-    /**
-     * All {@link Item}s should implement this method and override it as necessary to define their priority in an {@link com.deli.sale.Order} class.
-     * @return Returns the {@link Item}'s priority as an {@link Integer}. Higher integers correspond to a LOWER priority when output to a receipt.
-     */
-    public int getPriority() {
-        return 0;
+    @Override
+    public int compareTo(Item i) {
+        if (i.getPriority() > this.getPriority()) {
+            return -1;
+        } else if (i.getPriority() < this.getPriority()) {
+            return 1;
+        } else {
+            return (i.getPrice().compareTo(this.getPrice()));
+        }
     }
 
     @Override

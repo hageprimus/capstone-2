@@ -6,10 +6,9 @@ import java.math.BigDecimal;
 
 public class Side extends Item {
     private BigDecimal price;
-    private static final int PRIORITY = 1;
 
     public Side() {
-        super();
+        super(1);
         this.price = BigDecimal.ZERO;
     }
 
@@ -24,11 +23,6 @@ public class Side extends Item {
     @Override
     public BigDecimal getPrice() {
         return price;
-    }
-
-    @Override
-    public int getPriority() {
-        return PRIORITY;
     }
 
     @Override

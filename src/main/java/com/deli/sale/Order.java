@@ -6,7 +6,7 @@ import com.deli.food.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Comparator;
+import java.util.Collections;
 import java.util.List;
 
 public class Order {
@@ -93,11 +93,15 @@ public class Order {
      * @return Returns the concatenated output of the {@link Item#toReceipt()} methods of every Item in this {@code Order}'s list.
      */
     public String toReceipt() {
-        //Sort all items by internal "priority"
-        //Places sandwiches first, then sides, then drinks
-        items.sort(Comparator.comparing(Item::getPriority));
+        /*  Sort all items by internal "priority"
+            Places sandwiches first, then sides, then drinks
+            If two items have the same priority, sort by price  */
+        Collections.sort(items);
 
         //Use a stream to combine all receipt outputs from each item into one output
-        return items.stream().reduce(new StringBuilder(), (output, i) -> output.append(i.toReceipt()).append("\n"), StringBuilder::append).toString();
+        String receipt = items.stream().reduce(new StringBuilder(), (output, i) -> output.append(i.toReceipt()).append("\n"), StringBuilder::append).toString();
+
+        //Add the total to the end
+        return receipt + String.format("\nTOTAL: $%.2f", getPrice());
     }
 }

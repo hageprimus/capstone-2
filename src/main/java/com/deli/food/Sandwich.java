@@ -14,7 +14,7 @@ public class Sandwich extends Item {
     private final Map<String, Boolean> extras;
 
     public Sandwich() {
-        super();
+        super(0);
         this.bread = "";
         this.meats = mapInitializer(DeliData.MEAT_LIST);
         this.cheeses = mapInitializer(DeliData.CHEESE_LIST);
