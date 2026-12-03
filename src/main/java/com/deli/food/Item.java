@@ -7,7 +7,7 @@ import java.math.BigDecimal;
 public abstract class Item implements Comparable<Item> {
     private String name;
     private String size;
-    private int priority;
+    private final int priority;
 
     public Item(int priority) {
         this.name = "";
@@ -34,10 +34,6 @@ public abstract class Item implements Comparable<Item> {
 
     public int getPriority() {
         return priority;
-    }
-
-    public void setPriority(int priority) {
-        this.priority = priority;
     }
     //endregion
 
