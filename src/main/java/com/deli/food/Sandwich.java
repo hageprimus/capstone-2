@@ -3,6 +3,7 @@ package com.deli.food;
 import com.deli.data.*;
 import java.math.BigDecimal;
 import java.util.*;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 public class Sandwich extends Item {
@@ -118,22 +119,21 @@ public class Sandwich extends Item {
 
     @Override
     public String toString() {
-        StringBuilder output = new StringBuilder(getClass().getSimpleName() + "|");
-        output.append(getName()).append("|");
-        output.append(getSize()).append("|");
-        output.append(getBread()).append("|");
-        flagOutputIterator(output, meats, DeliData.MEAT_LIST);
-        flagOutputIterator(output, cheeses, DeliData.CHEESE_LIST);
-        flagOutputIterator(output, toppings, DeliData.TOPPING_LIST);
-        flagOutputIterator(output, sauces, DeliData.SAUCE_LIST);
-        flagOutputIterator(output, extras, DeliData.EXTRA_LIST);
+        StringBuilder output = new StringBuilder();
+        output.append(super.toString());
+        String meatList = ingredientIterator(getMeats());
+        String cheeseList = ingredientIterator(getCheeses());
+        String toppingList = ingredientIterator(getToppings());
+        String sauceList = ingredientIterator(getSauces());
+        String extraList = ingredientIterator(getExtras());
+        String fullList = (meatList + cheeseList + toppingList + sauceList + extraList);
+        String trimmedList = fullList.substring(0, fullList.length() - 2);  //The last two characters should always be ", " so we can cut them off
+        output.append(" - [").append(trimmedList).append("]");
         return output.toString();
     }
 
-    private void flagOutputIterator(StringBuilder output, Map<String, Boolean> items, String[] itemNames) {
-        for (String item : items.keySet()) {
-            output.append(items.get(item)).append(item.equals(itemNames[itemNames.length-1]) ? "|" : ",");
-        }
+    private String ingredientIterator(List<String> list) {
+        return list.stream().reduce(new StringBuilder(), (sb, s) -> sb.append(ItemFormatter.format(s)).append(", "), StringBuilder::append).toString();
     }
 
     @Override

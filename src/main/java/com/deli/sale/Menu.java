@@ -2,6 +2,8 @@ package com.deli.sale;
 
 import com.deli.data.*;
 import com.deli.food.*;
+
+import javax.swing.*;
 import java.math.BigDecimal;
 import java.util.*;
 import java.util.function.Consumer;
@@ -19,6 +21,7 @@ public abstract class Menu  {
         SANDWICH,
         SIDE,
         DRINK,
+        MODIFY,
         CHECKOUT,
     }
 
@@ -55,12 +58,13 @@ public abstract class Menu  {
                     try {
                         command = Integer.parseInt(userInput);
                         switch (command) {
-                            case 1 ->   current.display(true);
+                            case 1 ->   current.display(false, false);
                             case 2 ->   state = MenuState.SANDWICH;
                             case 3 ->   state = MenuState.SIDE;
                             case 4 ->   state = MenuState.DRINK;
-                            case 5 ->   state = MenuState.CHECKOUT;
-                            case 6 ->   {
+                            case 5 ->   state = MenuState.MODIFY;
+                            case 6 ->   state = MenuState.CHECKOUT;
+                            case 7 ->   {
                                 System.out.println(DeliData.CANCEL_ORDER_PROMPT);
                                 current = new Order();
                                 state = MenuState.HOME;
@@ -79,6 +83,25 @@ public abstract class Menu  {
                 case SANDWICH -> addSandwich();
                 case SIDE -> addSide();
                 case DRINK -> addDrink();
+                case MODIFY -> {
+                    current.display(true, true);
+                    userInput = getInput(DeliData.MODIFY_MENU);
+                    try {
+                        command = Integer.parseInt(userInput);
+                        if (command == 0) {
+                            state = MenuState.ORDER;
+                        } else {
+                            if (command <= current.getOrderSize()) {
+                                modifyItem(current.getItem(command - 1));
+                            } else {
+                                throw new InputMismatchException(DeliData.INVALID_MENU_INPUT);
+                            }
+                        }
+                    } catch (Exception e) {
+                        System.out.println(DeliData.INVALID_MENU_INPUT);
+                        if (DEBUG) e.printStackTrace();
+                    }
+                }
                 case CHECKOUT -> checkout();
             }
         } while (!complete);
@@ -89,13 +112,13 @@ public abstract class Menu  {
         Sandwich newSand = new Sandwich();
 
         //Create selection prompts
-        String sizeSelection = generateOrderPrompt(DeliData.SIZE_LIST, DeliData.SIZE_SANDWICH_PROMPT);
-        String breadSelection = generateOrderPrompt(DeliData.BREAD_LIST, DeliData.BREAD_PROMPT);
-        String meatSelection = generateOrderPrompt(DeliData.MEAT_LIST, DeliData.MEAT_PROMPT);
-        String cheeseSelection = generateOrderPrompt(DeliData.CHEESE_LIST, DeliData.CHEESE_PROMPT);
-        String toppingSelection = generateOrderPrompt(DeliData.TOPPING_LIST, DeliData.TOPPING_PROMPT);
-        String sauceSelection = generateOrderPrompt(DeliData.SAUCE_LIST, DeliData.SAUCE_PROMPT);
-        String extraSelection = generateOrderPrompt(DeliData.EXTRA_LIST, DeliData.EXTRAS_PROMPT);
+        String sizeSelection = generatePrompt(DeliData.SIZE_LIST, DeliData.SIZE_SANDWICH_PROMPT);
+        String breadSelection = generatePrompt(DeliData.BREAD_LIST, DeliData.BREAD_PROMPT);
+        String meatSelection = generatePrompt(DeliData.MEAT_LIST, DeliData.MEAT_PROMPT);
+        String cheeseSelection = generatePrompt(DeliData.CHEESE_LIST, DeliData.CHEESE_PROMPT);
+        String toppingSelection = generatePrompt(DeliData.TOPPING_LIST, DeliData.TOPPING_PROMPT);
+        String sauceSelection = generatePrompt(DeliData.SAUCE_LIST, DeliData.SAUCE_PROMPT);
+        String extraSelection = generatePrompt(DeliData.EXTRA_LIST, DeliData.EXTRAS_PROMPT);
 
         //Prompt user to build sandwich
         //NAME
@@ -118,8 +141,8 @@ public abstract class Menu  {
         Side newSide = new Side();
 
         //Create selection prompts
-        String sideSelection = generateOrderPrompt(DeliData.SIDE_LIST, DeliData.SIDE_PROMPT);
-        addItemParameter(newSide, sideSelection, DeliData.INVALID_BREAD_INPUT, DeliData.SIDE_LIST, newSide::setName);
+        String sideSelection = generatePrompt(DeliData.SIDE_LIST, DeliData.SIDE_PROMPT);
+        addItemParameter(newSide, sideSelection, DeliData.INVALID_SIDE_INPUT, DeliData.SIDE_LIST, newSide::setName);
 
         //Set price if necessary
         //This is a switch statement to make it easily extendable
@@ -138,7 +161,7 @@ public abstract class Menu  {
         Drink newDrink = new Drink();
 
         //Create selection prompts
-        String sizeSelection = generateOrderPrompt(DeliData.SIZE_LIST, DeliData.SIZE_DRINK_PROMPT);
+        String sizeSelection = generatePrompt(DeliData.SIZE_LIST, DeliData.SIZE_DRINK_PROMPT);
 
         //Add parameter
         newDrink.setName("Drink " + (current.getItemCount("drink") + 1));
@@ -149,11 +172,55 @@ public abstract class Menu  {
         state = MenuState.ORDER;
     }
 
+    private static void modifyItem(Item i) {
+        boolean remove = !(i instanceof Sandwich);
+        //Partial sub-menu for handling sandwiches specifically
+        if (i instanceof Sandwich) {
+            boolean valid = false;
+            do {
+                String userInput = getInput(DeliData.REMOVE_SANDWICH_PROMPT);
+                try {
+                    int command = Integer.parseInt(userInput);
+                    switch (command) {
+                        case 0 ->   modifySandwich((Sandwich) i);
+                        case 1 ->   remove = true;
+                    }
+                    valid = true;
+                } catch (IllegalArgumentException e) {
+                    System.out.println(DeliData.INVALID_MENU_INPUT);
+                    if (DEBUG) e.printStackTrace();
+                }
+            } while (!valid);
+        }
+
+        //Remove any item
+        if (remove) {
+            boolean valid = false;
+            do {
+                System.out.println(i);
+                String userInput = getInput(DeliData.REMOVE_ITEM_PROMPT);
+                try {
+                    if (userInput.equalsIgnoreCase("y") || userInput.equalsIgnoreCase("n")) {
+                        if (userInput.equalsIgnoreCase("y")) current.removeItem(i);
+                        valid = true;
+                    }
+                } catch (IllegalArgumentException e) {
+                    System.out.println(DeliData.INVALID_MENU_INPUT);
+                    if (DEBUG) e.printStackTrace();
+                }
+            } while (!valid);
+        }
+    }
+
+    private static void modifySandwich(Sandwich s) {
+
+    }
+
     private static void checkout() {
 
     }
 
-    private static String generateOrderPrompt(String[] itemNames, String initialPrompt) {
+    private static String generatePrompt(String[] itemNames, String initialPrompt) {
         StringBuilder output = new StringBuilder(initialPrompt + "\n");
         for (var i = 0; i < itemNames.length; i++) {
             String toAppend = ItemFormatter.format(itemNames[i]);

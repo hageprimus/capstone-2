@@ -1,5 +1,7 @@
 package com.deli.food;
 
+import com.deli.data.ItemFormatter;
+
 import java.math.BigDecimal;
 
 public abstract class Item {
@@ -47,5 +49,14 @@ public abstract class Item {
      */
     public int getPriority() {
         return 0;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder output = new StringBuilder();
+        output.append(ItemFormatter.format(getName()));
+        String size = getSize().isBlank() ? "" : " - " + ItemFormatter.format(getSize());
+        output.append(size);
+        return output.toString();
     }
 }

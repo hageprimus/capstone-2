@@ -1,6 +1,7 @@
 package com.deli.food;
 
 import com.deli.data.DeliData;
+import com.deli.data.ItemFormatter;
 
 import java.math.BigDecimal;
 
@@ -22,17 +23,12 @@ public class Drink extends Item {
     }
 
     @Override
-    public String toString() {
-        return String.format("%s|%s|%s|%.2f", getClass().getSimpleName(), getName(), getSize(), getPrice());
-    }
-
-    @Override
     public int getPriority() {
         return PRIORITY;
     }
 
     @Override
     public String toReceipt() {
-        return String.format("%S %s: $%.2f", getSize(), getName(), getPrice());
+        return String.format("%s %s: $%.2f", ItemFormatter.format(getSize()), ItemFormatter.format(getName()), getPrice());
     }
 }

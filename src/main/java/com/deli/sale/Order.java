@@ -22,9 +22,25 @@ public class Order {
         return time;
     }
 
+    public Item getItem(int index) {
+        return items.get(index);
+    }
+
+    public void addItem(Item i) {
+        items.add(i);
+    }
+
+    public void removeItem(Item i) {
+        items.remove(i);
+    }
+
+    public int getOrderSize() {
+        return items.size();
+    }
+
     /**
      * Returns the count of all {@link Item}s in the list {@code items} that match the given class type.
-     * @param itemType The {@link Item} class type to search for.
+     * @param itemType The {@link Item} class type to search for. If nothing is specified, return the size of the entire order.
      */
     public int getItemCount(String itemType) {
         return switch (itemType.toLowerCase()) {
@@ -35,44 +51,29 @@ public class Order {
         };
     }
 
-    public void addItem(Item i) {
-        items.add(i);
-    }
-
     /**
      * Iterates through all {@link Item}s in the list {@code items} and formats their data in a way that is neatly displayable.
      * @param showPrice Define whether to show the actual current price of that item in the display or not.
      */
-    public void display(boolean showPrice) {
+    public void display(boolean showIndex, boolean showPrice) {
         //If our order is empty, display a special prompt for that, otherwise, begin building order string
         String empty = items.isEmpty() ? DeliData.EMPTY_ORDER_PROMPT : "";
         StringBuilder output = new StringBuilder(empty);
 
         //Iterate through all items and format their name and price appropriately
+        int displayIndex = 1;
         for (Item i : items) {
-            //NAME
-            output.append(ItemFormatter.format(i.getName()));
+            //INDEX
+            if (showIndex) output.append(displayIndex).append(": ");
+            displayIndex++;
 
-            //SIZE
-            String size = i.getSize().isBlank() ? "" : " - " + ItemFormatter.format(i.getSize());
-            output.append(size);
-
-            //Sandwiches have a lot of stuff so they have their own special block
-            if (i instanceof Sandwich) {
-                String meatList = ((Sandwich) i).getMeats().stream().reduce(new StringBuilder(), (sb, s) -> sb.append(ItemFormatter.format(s)).append(", "), StringBuilder::append).toString();
-                String cheeseList = ((Sandwich) i).getCheeses().stream().reduce(new StringBuilder(), (sb, s) -> sb.append(ItemFormatter.format(s)).append(", "), StringBuilder::append).toString();
-                String toppingList = ((Sandwich) i).getToppings().stream().reduce(new StringBuilder(), (sb, s) -> sb.append(ItemFormatter.format(s)).append(", "), StringBuilder::append).toString();
-                String sauceList = ((Sandwich) i).getSauces().stream().reduce(new StringBuilder(), (sb, s) -> sb.append(ItemFormatter.format(s)).append(", "), StringBuilder::append).toString();
-                String extraList = ((Sandwich) i).getExtras().stream().reduce(new StringBuilder(), (sb, s) -> sb.append(ItemFormatter.format(s)).append(", "), StringBuilder::append).toString();
-                String fullList = (meatList + cheeseList + toppingList + sauceList + extraList);
-                String trimmedList = fullList.substring(0, fullList.length() - 2);  //The last two characters should always be ", " so we can cut them off
-                output.append(" - [").append(trimmedList).append("]");
-            }
+            //ITEM
+            output.append(i);
 
             //PRICE
             String price = i.getPrice().compareTo(BigDecimal.ZERO) == 0 ? "FREE" : String.format("$%.2f", i.getPrice());
-            String priceOutput = (showPrice ? " - " + price : "");
-            output.append(priceOutput).append("\n");
+            if (showPrice) output.append(" - ").append(price);
+            output.append("\n");
         }
         //Print the output (duh)
         System.out.println(output);

@@ -82,9 +82,14 @@ public abstract class DeliData {
             2 - add sandwich
             3 - add side item
             4 - add drink
-            5 - checkout
-            6 - cancel order
+            5 - modify existing item
+            6 - checkout
+            7 - cancel order
             0 - EXIT
+            """;
+    public static final String MODIFY_MENU = """
+            Enter the index of the item you would like to modify or remove.
+            Press 0 to return to the order menu.
             """;
     public static final String EXIT_MENU = "i am devastated to hear this goodbye everybody";
     
@@ -99,6 +104,8 @@ public abstract class DeliData {
     public static final String SIZE_DRINK_PROMPT = "";
     public static final String NAME_DRINK_PROMPT  = "";
     public static final String SIDE_PROMPT  = "";
+    public static final String REMOVE_ITEM_PROMPT = "press y/n to remove the displayed item";
+    public static final String REMOVE_SANDWICH_PROMPT = "0 to modify the sandwich 1 to just remove it";
 
     //MENU ERRORS
     public static final String INVALID_MENU_INPUT = "Invalid menu input!";
