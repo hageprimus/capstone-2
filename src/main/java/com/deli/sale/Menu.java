@@ -434,13 +434,11 @@ public abstract class Menu  {
             do {
                 String userInput = getInput(DeliData.CHECKOUT_MENU);
                 try {
-                    switch (Integer.parseInt(userInput)) {
-                        case 1 -> {
-                            Receipt.writeOrder(current);
-                            System.out.println(DeliData.OUTPUT_SUCCESS);
-                        }
-                        case 2 -> current = new Order();
+                    if (Integer.parseInt(userInput) == 1) {
+                        Receipt.writeOrder(current);
+                        System.out.println(DeliData.OUTPUT_SUCCESS);
                     }
+                    current = new Order();
                     state = MenuState.ORDER;
                     valid = true;
                 } catch (IOException e) {
