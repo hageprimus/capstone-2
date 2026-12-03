@@ -103,6 +103,6 @@ public class Order {
         String receipt = items.stream().reduce(new StringBuilder(), (output, i) -> output.append(i.toReceipt()).append("\n"), StringBuilder::append).toString();
 
         //Add the total to the end
-        return receipt + String.format("\nTOTAL: $%.2f", getPrice());
+        return receipt + String.format("\nTOTAL ORDER PRICE: $%.2f", getPrice());
     }
 }
