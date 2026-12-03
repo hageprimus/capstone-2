@@ -55,13 +55,7 @@ public abstract class Item implements Comparable<Item> {
 
     @Override
     public int compareTo(Item i) {
-        if (i.getPriority() > this.getPriority()) {
-            return -1;
-        } else if (i.getPriority() < this.getPriority()) {
-            return 1;
-        } else {
-            return (i.getPrice().compareTo(this.getPrice()));
-        }
+        return i.getPriority() > this.getPriority() ? -1 : (i.getPriority() < this.getPriority() ? 1 : i.getPrice().compareTo(this.getPrice()));
     }
 
     @Override
