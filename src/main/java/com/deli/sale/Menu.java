@@ -336,27 +336,31 @@ public abstract class Menu  {
      */
     private static void checkout() {
         current.display(false, true);
-        boolean valid = false;
-        do {
-            String userInput = getInput(DeliData.CHECKOUT_MENU);
-            try {
-                switch (Integer.parseInt(userInput)) {
-                    case 1 -> {
-                        Receipt.writeOrder(current);
-                        System.out.println(DeliData.OUTPUT_SUCCESS);
+        if (current.getOrderSize() > 0) {
+            boolean valid = false;
+            do {
+                String userInput = getInput(DeliData.CHECKOUT_MENU);
+                try {
+                    switch (Integer.parseInt(userInput)) {
+                        case 1 -> {
+                            Receipt.writeOrder(current);
+                            System.out.println(DeliData.OUTPUT_SUCCESS);
+                        }
+                        case 2 -> current = new Order();
                     }
-                    case 2 -> current = new Order();
+                    state = MenuState.ORDER;
+                    valid = true;
+                } catch (IOException e) {
+                    System.out.println(DeliData.OUTPUT_FAILED);
+                    if (DEBUG) e.printStackTrace();
+                } catch (IllegalArgumentException e) {
+                    System.out.println(DeliData.INVALID_MENU_INPUT);
+                    if (DEBUG) e.printStackTrace();
                 }
-                state = MenuState.ORDER;
-                valid = true;
-            } catch (IOException e) {
-                System.out.println(DeliData.OUTPUT_FAILED);
-                if (DEBUG) e.printStackTrace();
-            } catch (IllegalArgumentException e) {
-                System.out.println(DeliData.INVALID_MENU_INPUT);
-                if (DEBUG) e.printStackTrace();
-            }
-        } while (!valid);
+            } while (!valid);
+        } else {
+            state = MenuState.ORDER;
+        }
     }
 
     /**
