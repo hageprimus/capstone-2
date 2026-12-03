@@ -121,12 +121,13 @@ public class Sandwich extends Item {
     public String toString() {
         StringBuilder output = new StringBuilder();
         output.append(super.toString());
+        String bread = ItemFormatter.format(getBread()) + ", ";
         String meatList = ingredientIterator(getMeats());
         String cheeseList = ingredientIterator(getCheeses());
         String toppingList = ingredientIterator(getToppings());
         String sauceList = ingredientIterator(getSauces());
         String extraList = ingredientIterator(getExtras());
-        String fullList = (meatList + cheeseList + toppingList + sauceList + extraList);
+        String fullList = (bread + meatList + cheeseList + toppingList + sauceList + extraList);
         String trimmedList = fullList.substring(0, fullList.length() - 2);  //The last two characters should always be ", " so we can cut them off
         output.append(" - [").append(trimmedList).append("]");
         return output.toString();
