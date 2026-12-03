@@ -155,7 +155,6 @@ public abstract class DeliData {
         Press N if you would just like to select the size of the sandwich and continue your order.
         """;
 
-
     //MENU ERRORS
     public static final String INVALID_MENU_INPUT = "Invalid menu input!";
     public static final String INVALID_SIZE_INPUT = "Please enter a valid size input!";
@@ -168,6 +167,7 @@ public abstract class DeliData {
     public static final String EMPTY_ORDER_PROMPT = "No items currently in order.";
 
     //OUTPUT
+    public static final String OUTPUT_PATH = "src/main/resources/";
     public static final String OUTPUT_SUCCESS = "Receipt printed successfully!";
     public static final String OUTPUT_FAILED = "An error has occurred when attempting to print your receipt. Please try again.";
 }
