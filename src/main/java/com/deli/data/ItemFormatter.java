@@ -1,7 +1,7 @@
 package com.deli.data;
 
 public abstract class ItemFormatter {
-    private ItemFormatter() {};
+    private ItemFormatter(){}
 
     public static String format(String item) {
         String toFormat = item.toLowerCase();

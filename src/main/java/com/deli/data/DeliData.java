@@ -77,7 +77,7 @@ public abstract class DeliData {
     public static final String MAIN_MENU =  """
             1 - create new order
             0 - EXIT
-            """;;
+            """;
     public static final String ORDER_MENU = """
             1 - display order
             2 - add sandwich
