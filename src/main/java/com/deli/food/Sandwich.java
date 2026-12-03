@@ -172,7 +172,6 @@ public class Sandwich extends Item {
         return BigDecimal.valueOf(cheeses.keySet().stream().filter(cheeses::get).count()).multiply(BigDecimal.valueOf(value.getCheese()));
     }
     public BigDecimal getExtraPrice(String type, Supplier<Double> price) {
-        DeliData.SandwichPrices value = DeliData.SandwichPrices.valueOf(getSize().toUpperCase());
         return getExtra(type) ? (BigDecimal.valueOf(price.get())) : BigDecimal.ZERO;
     }
 
@@ -209,9 +208,13 @@ public class Sandwich extends Item {
         output.append("\t\t").append(String.format("$%.2f", getCheesePrice())).append("\n");
         appendIngredientList(output, getToppings());
         appendIngredientList(output, getSauces());
-        appendIngredientList(output, getExtras());
-        if (getExtra("meat")) output.append("\t\t").append(String.format("Extra meat: $%.2f", getExtraPrice("meat", value::getExtraMeat))).append("\n");
-        if (getExtra("cheese")) output.append("\t\t").append(String.format("Extra cheese: $%.2f", getExtraPrice("cheese", value::getExtraCheese))).append("\n");
+
+        //Do extras manually for formatting reasons
+        if (getExtra("meat"))       output.append("\t").append(String.format("Extra meat: $%.2f", getExtraPrice("meat", value::getExtraMeat))).append("\n");
+        if (getExtra("cheese"))     output.append("\t").append(String.format("Extra cheese: $%.2f", getExtraPrice("cheese", value::getExtraCheese))).append("\n");
+        if (getExtra("topping"))    output.append("\t").append(ItemFormatter.format("topping")).append("\n");
+        if (getExtra("sauce"))      output.append("\t").append(ItemFormatter.format("sauce")).append("\n");
+        if (getExtra("toasted"))    output.append("\t").append(ItemFormatter.format("toasted")).append("\n");
         output.append("\t").append(String.format("TOTAL SANDWICH PRICE: $%.2f", getPrice()));
 
         return output.toString();
