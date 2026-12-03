@@ -99,13 +99,4 @@ public class Order {
         //Use a stream to combine all receipt outputs from each item into one output
         return items.stream().reduce(new StringBuilder(), (output, i) -> output.append(i.toReceipt()).append("\n"), StringBuilder::append).toString();
     }
-
-    @Override
-    //TODO: format order output to csv
-    public String toString() {
-        return "Order{" +
-                "items=" + items +
-                ", time=" + time +
-                '}';
-    }
 }

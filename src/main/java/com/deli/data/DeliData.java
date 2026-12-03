@@ -92,6 +92,7 @@ public abstract class DeliData {
             Enter the index of the item you would like to modify or remove.
             Press 0 to return to the order menu.
             """;
+    public static final String CHECKOUT_MENU = "time to eat";
     public static final String EXIT_MENU = "i am devastated to hear this goodbye everybody";
     
     //MENU PROMPTS
@@ -118,4 +119,8 @@ public abstract class DeliData {
     public static final String INVALID_SIDE_INPUT = "that's not chips";
     public static final String CANCEL_ORDER_PROMPT = "ok damn";
     public static final String EMPTY_ORDER_PROMPT = "No items currently in order.";
+
+    //OUTPUT
+    public static final String OUTPUT_SUCCESS = "receipt printed";
+    public static final String OUTPUT_FAILED = "oops";
 }

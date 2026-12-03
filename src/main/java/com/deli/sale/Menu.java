@@ -3,6 +3,7 @@ package com.deli.sale;
 import com.deli.data.*;
 import com.deli.food.*;
 
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.*;
 import java.util.function.Consumer;
@@ -255,6 +256,7 @@ public abstract class Menu  {
 
         //Modify the selected category
         if (category.equalsIgnoreCase("sizes") || category.equalsIgnoreCase("breads")) {
+            //Handle these separately, or else the user would see the menu for these parameters twice
             switch (category) {
                 case "sizes" ->     addItemParameter(s, SIZE_SANDWICH_SELECTION, DeliData.INVALID_SIZE_INPUT, DeliData.SIZE_LIST, s::setSize);
                 case "breads" ->    addItemParameter(s, BREAD_SELECTION, DeliData.INVALID_BREAD_INPUT, DeliData.BREAD_LIST, s::setBread);
@@ -269,11 +271,11 @@ public abstract class Menu  {
                         if (Integer.parseInt(userInput.trim()) - 1 == j) {
                             validMod = true;
                             switch (category) {
-                                case "meats" -> s.setMeat(itemNames[j], false);
-                                case "cheeses" -> s.setCheese(itemNames[j], false);
-                                case "toppings" -> s.setTopping(itemNames[j], false);
-                                case "sauces" -> s.setSauce(itemNames[j], false);
-                                case "extras" -> s.setExtra(itemNames[j], false);
+                                case "meats" ->     s.setMeat(itemNames[j], false);
+                                case "cheeses" ->   s.setCheese(itemNames[j], false);
+                                case "toppings" ->  s.setTopping(itemNames[j], false);
+                                case "sauces" ->    s.setSauce(itemNames[j], false);
+                                case "extras" ->    s.setExtra(itemNames[j], false);
                                 default -> throw new IllegalStateException(DeliData.INVALID_SANDWICH_INPUT);
                             }
                             break;
@@ -288,7 +290,26 @@ public abstract class Menu  {
     }
 
     private static void checkout() {
-
+        current.display(false, true);
+        boolean valid = false;
+        do {
+            String userInput = getInput(DeliData.CHECKOUT_MENU);
+            try {
+                if (Integer.parseInt(userInput) == 1) {
+                    Receipt.writeOrder(current);
+                    System.out.println(DeliData.OUTPUT_SUCCESS);
+                }
+                current = new Order();
+                state = MenuState.ORDER;
+                valid = true;
+            } catch (IOException e) {
+                System.out.println(DeliData.OUTPUT_FAILED);
+                if (DEBUG) e.printStackTrace();
+            } catch (IllegalArgumentException e) {
+                System.out.println(DeliData.INVALID_MENU_INPUT);
+                if (DEBUG) e.printStackTrace();
+            }
+        } while (!valid);
     }
 
     private static String generatePrompt(String[] itemNames, String initialPrompt) {
