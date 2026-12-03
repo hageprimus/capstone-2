@@ -90,7 +90,7 @@ public class Sandwich extends Item {
     public List<String> getExtras() {
         return extras.keySet().stream().filter(extras::get).collect(Collectors.toCollection(ArrayList::new));
     }
-    
+
     public boolean getExtra(String itemName) {
         return extras.get(itemName);
     }
@@ -138,32 +138,6 @@ public class Sandwich extends Item {
 
     @Override
     public String toReceipt() {
-        String topFormat = """
-                %s - %s - $%.2f
-                %s
-                %s
-                %s
-                %s
-                %s
-                %s
-                %s
-                """;
-        String meatList = receiptOutputIterator(meats);
-        String cheeseList = receiptOutputIterator(cheeses);
-        String toppingList = receiptOutputIterator(toppings);
-        String sauceList = receiptOutputIterator(sauces);
-        String extraMeat = getExtra("meat") ?
-            String.format("Extra meat - $%.2f", DeliData.SandwichPrices.valueOf(getSize().toUpperCase()).getExtraMeat()) : "Standard meat";
-        String extraCheese = getExtra("cheese") ?
-            String.format("Extra cheese - $%.2f", DeliData.SandwichPrices.valueOf(getSize().toUpperCase()).getExtraCheese()) : "Standard cheese";
-        return String.format(topFormat, getName(), getSize(), getPrice(), getBread(), meatList, cheeseList, toppingList, sauceList, extraMeat, extraCheese);
-    }
-
-    private String receiptOutputIterator(Map<String, Boolean> items) {
-        StringBuilder output = new StringBuilder();
-        for (String item : items.keySet()) {
-            if (items.get(item)) output.append(ItemFormatter.format(item)).append("\n");
-        }
-        return output.toString();
+        return toString();
     }
 }

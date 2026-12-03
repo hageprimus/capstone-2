@@ -40,7 +40,7 @@ public class Order {
 
     /**
      * Returns the count of all {@link Item}s in the list {@code items} that match the given class type.
-     * @param itemType The {@link Item} class type to search for. If nothing is specified, return the size of the entire order.
+     * @param itemType The {@link Item} class type to search for.
      */
     public int getItemCount(String itemType) {
         return switch (itemType.toLowerCase()) {
@@ -53,14 +53,15 @@ public class Order {
 
     /**
      * Iterates through all {@link Item}s in the list {@code items} and formats their data in a way that is neatly displayable.
-     * @param showPrice Define whether to show the actual current price of that item in the display or not.
+     * @param showIndex Define whether to show the actual index of the {@link Item} in the {@code Order}. Useful for removing specific {@link Item}s.
+     * @param showPrice Define whether to show the actual current price of the {@link Item}s.
      */
     public void display(boolean showIndex, boolean showPrice) {
         //If our order is empty, display a special prompt for that, otherwise, begin building order string
         String empty = items.isEmpty() ? DeliData.EMPTY_ORDER_PROMPT : "";
         StringBuilder output = new StringBuilder(empty);
 
-        //Iterate through all items and format their name and price appropriately
+        //Iterate through all items and format their data
         int displayIndex = 1;
         for (Item i : items) {
             //INDEX
@@ -75,7 +76,7 @@ public class Order {
             if (showPrice) output.append(" - ").append(price);
             output.append("\n");
         }
-        //Print the output (duh)
+        //Print the output
         System.out.println(output);
     }
 
