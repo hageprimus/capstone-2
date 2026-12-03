@@ -78,10 +78,22 @@ public abstract class DeliData {
     
     //MENU DISPLAY
     public static final String MAIN_MENU =  """
+              ____  _____ _     ___     _                \s
+             |  _ \\| ____| |   |_ _|___(_) ___  _   _ ___\s
+             | | | |  _| | |    | |/ __| |/ _ \\| | | / __|
+             | |_| | |___| |___ | | (__| | (_) | |_| \\__ \\
+             |____/|_____|_____|___\\___|_|\\___/ \\__,_|___/
+            
             1 - Create a new order.
             0 - EXIT
             """;
     public static final String ORDER_MENU = """
+               ___  ____  ____  _____ ____ \s
+              / _ \\|  _ \\|  _ \\| ____|  _ \\\s
+             | | | | |_) | | | |  _| | |_) |
+             | |_| |  _ <| |_| | |___|  _ <\s
+              \\___/|_| \\_\\____/|_____|_| \\_\\
+            
             1 - Display the current order.
             2 - Add a sandwich.
             3 - Add a signature sandwich with pre-defined ingredients.
@@ -93,16 +105,33 @@ public abstract class DeliData {
             0 - EXIT
             """;
     public static final String MODIFY_MENU = """
+              __  __  ___  ____ ___ _______   __
+             |  \\/  |/ _ \\|  _ \\_ _|  ___\\ \\ / /
+             | |\\/| | | | | | | | || |_   \\ V /\s
+             | |  | | |_| | |_| | ||  _|   | | \s
+             |_|  |_|\\___/|____/___|_|     |_| \s
+            
             Enter the index of the item you would like to modify or remove.
             Press 0 to return to the order menu.
             """;
     public static final String CHECKOUT_MENU = """
+               ____ _   _ _____ ____ _  __      ___  _   _ _____\s
+              / ___| | | | ____/ ___| |/ /     / _ \\| | | |_   _|
+             | |   | |_| |  _|| |   | ' /_____| | | | | | | | | \s
+             | |___|  _  | |__| |___| . \\_____| |_| | |_| | | | \s
+              \\____|_| |_|_____\\____|_|\\_\\     \\___/ \\___/  |_| \s
+            
             1 - Confirm the displayed order.
             2 - Cancel the displayed order and start a new one.
             0 - Return to the order menu.
             """;
     public static final String EXIT_MENU = """
-            Thank you for your patronage!
+              _____ _                 _                        _\s
+             |_   _| |__   __ _ _ __ | | __  _   _  ___  _   _| |
+               | | | '_ \\ / _` | '_ \\| |/ / | | | |/ _ \\| | | | |
+               | | | | | | (_| | | | |   <  | |_| | (_) | |_| |_|
+               |_| |_| |_|\\__,_|_| |_|_|\\_\\  \\__, |\\___/ \\__,_(_)
+                                             |___/              \s
             """;
     
     //MENU PROMPTS
