@@ -63,6 +63,7 @@ public abstract class DeliData {
     public static final double CHIPS_PRICE = 1.50;
 
     //INGREDIENT LISTS
+    public static final String[] SANDWICH_LIST = {"sizes", "breads", "meats", "cheeses", "toppings", "sauces", "extras"};
     public static final String[] SIZE_LIST = {"small", "medium", "large"};
     public static final String[] SIDE_LIST = {"chips", "au jus", "salsa"};
     public static final String[] BREAD_LIST = {"white", "wheat", "rye", "wrap"};
@@ -105,7 +106,9 @@ public abstract class DeliData {
     public static final String NAME_DRINK_PROMPT  = "";
     public static final String SIDE_PROMPT  = "";
     public static final String REMOVE_ITEM_PROMPT = "press y/n to remove the displayed item";
-    public static final String REMOVE_SANDWICH_PROMPT = "0 to modify the sandwich 1 to just remove it";
+    public static final String REMOVE_SANDWICH_PROMPT = "1 to modify the sandwich 2 to just remove it";
+    public static final String MODIFY_SANDWICH_PROMPT = "pick which part of the sandwich to modify";
+    public static final String MODIFY_INGREDIENT_PROMPT = "pick which ingredient to change";
 
     //MENU ERRORS
     public static final String INVALID_MENU_INPUT = "Invalid menu input!";

@@ -3,10 +3,10 @@ package com.deli.sale;
 import com.deli.data.*;
 import com.deli.food.*;
 
-import javax.swing.*;
 import java.math.BigDecimal;
 import java.util.*;
 import java.util.function.Consumer;
+import java.util.stream.Collectors;
 
 public abstract class Menu  {
     private static MenuState state = MenuState.HOME;
@@ -14,6 +14,10 @@ public abstract class Menu  {
 
     private static final Scanner s = new Scanner(System.in);
     private static final boolean DEBUG = true;
+
+    //Make these static constants since they're used in 2 methods
+    private static final String SIZE_SANDWICH_SELECTION = generatePrompt(DeliData.SIZE_LIST, DeliData.SIZE_SANDWICH_PROMPT);
+    private static final String BREAD_SELECTION = generatePrompt(DeliData.BREAD_LIST, DeliData.BREAD_PROMPT);
 
     private enum MenuState {
         HOME,
@@ -112,8 +116,6 @@ public abstract class Menu  {
         Sandwich newSand = new Sandwich();
 
         //Create selection prompts
-        String sizeSelection = generatePrompt(DeliData.SIZE_LIST, DeliData.SIZE_SANDWICH_PROMPT);
-        String breadSelection = generatePrompt(DeliData.BREAD_LIST, DeliData.BREAD_PROMPT);
         String meatSelection = generatePrompt(DeliData.MEAT_LIST, DeliData.MEAT_PROMPT);
         String cheeseSelection = generatePrompt(DeliData.CHEESE_LIST, DeliData.CHEESE_PROMPT);
         String toppingSelection = generatePrompt(DeliData.TOPPING_LIST, DeliData.TOPPING_PROMPT);
@@ -123,8 +125,8 @@ public abstract class Menu  {
         //Prompt user to build sandwich
         //NAME
         newSand.setName("Sandwich " + (current.getItemCount("sandwich") + 1));
-        addItemParameter(newSand, sizeSelection, DeliData.INVALID_SIZE_INPUT, DeliData.SIZE_LIST, newSand::setSize);
-        addItemParameter(newSand, breadSelection, DeliData.INVALID_BREAD_INPUT, DeliData.BREAD_LIST, newSand::setBread);
+        addItemParameter(newSand, SIZE_SANDWICH_SELECTION, DeliData.INVALID_SIZE_INPUT, DeliData.SIZE_LIST, newSand::setSize);
+        addItemParameter(newSand, BREAD_SELECTION, DeliData.INVALID_BREAD_INPUT, DeliData.BREAD_LIST, newSand::setBread);
         addListOfSandwichItems(newSand, meatSelection, "meat", DeliData.MEAT_LIST);
         addListOfSandwichItems(newSand, cheeseSelection, "cheese", DeliData.CHEESE_LIST);
         addListOfSandwichItems(newSand, toppingSelection, "topping", DeliData.TOPPING_LIST);
@@ -182,8 +184,8 @@ public abstract class Menu  {
                 try {
                     int command = Integer.parseInt(userInput);
                     switch (command) {
-                        case 0 ->   modifySandwich((Sandwich) i);
-                        case 1 ->   remove = true;
+                        case 1 ->   modifySandwich((Sandwich) i);
+                        case 2 ->   remove = true;
                     }
                     valid = true;
                 } catch (IllegalArgumentException e) {
@@ -213,7 +215,76 @@ public abstract class Menu  {
     }
 
     private static void modifySandwich(Sandwich s) {
+        //Initial variables
+        String category = "";
+        String[] categories = DeliData.SANDWICH_LIST;
+        List<String> itemList = new ArrayList<>();
 
+        //Figure out what part of the sandwich we're changing
+        String categorySelection = generatePrompt(categories, DeliData.MODIFY_SANDWICH_PROMPT);
+        boolean validCat = false;
+        do {
+            String userInput = getInput(categorySelection);
+            try {
+                for (var j = 0; j < categories.length; j++) {
+                    if (Integer.parseInt(userInput.trim())-1 == j) {
+                        validCat = true;
+                        category = categories[j];
+                        itemList = switch(categories[j]) {
+                            case "sizes" ->     Arrays.stream(DeliData.SIZE_LIST).collect(Collectors.toCollection(ArrayList::new));
+                            case "breads" ->    Arrays.stream(DeliData.BREAD_LIST).collect(Collectors.toCollection(ArrayList::new));
+                            case "meats" ->     s.getMeats();
+                            case "cheeses" ->   s.getCheeses();
+                            case "toppings" ->  s.getToppings();
+                            case "sauces" ->    s.getSauces();
+                            case "extras" ->    s.getExtras();
+                            default -> throw new IllegalStateException(DeliData.INVALID_SANDWICH_INPUT);
+                        };
+                        break;
+                    }
+                }
+            } catch (IllegalArgumentException e) {
+                System.out.println(DeliData.INVALID_MENU_INPUT);
+                if (DEBUG) e.printStackTrace();
+            }
+        } while (!validCat);
+
+        //Turn that list into an array so we can use it in our method
+        String[] itemNames = new String[itemList.size()];
+        itemNames = itemList.toArray(itemNames);
+
+        //Modify the selected category
+        if (category.equalsIgnoreCase("sizes") || category.equalsIgnoreCase("breads")) {
+            switch (category) {
+                case "sizes" ->     addItemParameter(s, SIZE_SANDWICH_SELECTION, DeliData.INVALID_SIZE_INPUT, DeliData.SIZE_LIST, s::setSize);
+                case "breads" ->    addItemParameter(s, BREAD_SELECTION, DeliData.INVALID_BREAD_INPUT, DeliData.BREAD_LIST, s::setBread);
+            }
+        } else {
+            String modifySelection = generatePrompt(itemNames, DeliData.MODIFY_INGREDIENT_PROMPT);
+            boolean validMod = false;
+            do {
+                String userInput = getInput(modifySelection);
+                try {
+                    for (var j = 0; j < itemNames.length; j++) {
+                        if (Integer.parseInt(userInput.trim()) - 1 == j) {
+                            validMod = true;
+                            switch (category) {
+                                case "meats" -> s.setMeat(itemNames[j], false);
+                                case "cheeses" -> s.setCheese(itemNames[j], false);
+                                case "toppings" -> s.setTopping(itemNames[j], false);
+                                case "sauces" -> s.setSauce(itemNames[j], false);
+                                case "extras" -> s.setExtra(itemNames[j], false);
+                                default -> throw new IllegalStateException(DeliData.INVALID_SANDWICH_INPUT);
+                            }
+                            break;
+                        }
+                    }
+                } catch (IllegalArgumentException e) {
+                    System.out.println(DeliData.INVALID_MENU_INPUT);
+                    if (DEBUG) e.printStackTrace();
+                }
+            } while (!validMod);
+        }
     }
 
     private static void checkout() {
@@ -230,9 +301,9 @@ public abstract class Menu  {
     }
 
     private static void addItemParameter(Item i, String prompt, String error, String[] itemNames, Consumer<String> field) {
-        String userInput = getInput(prompt);
         boolean valid = false;
         do {
+            String userInput = getInput(prompt);
             try {
                 for (var j = 0; j < itemNames.length; j++) {
                     if (Integer.parseInt(userInput.trim())-1 == j) {
@@ -244,7 +315,6 @@ public abstract class Menu  {
             } catch (IllegalArgumentException e) {
                 System.out.println(error);
                 if (DEBUG) e.printStackTrace();
-                userInput = getInput(prompt);
             }
         } while (!valid);
     }
@@ -271,15 +341,15 @@ public abstract class Menu  {
                                 case "topping"  -> s.setTopping(itemNames[j], true);
                                 case "sauce"    -> s.setSauce(itemNames[j], true);
                                 case "extra"    -> s.setExtra(itemNames[j], true);
-                                default         -> throw new InputMismatchException(DeliData.INVALID_SANDWICH_INPUT);
+                                default         -> throw new IllegalStateException(DeliData.INVALID_SANDWICH_INPUT);
                             }
                         }
                     }
                 }
             } catch (Exception e) {
                 System.out.println(DeliData.INVALID_SANDWICH_INPUT);
-                if (DEBUG) e.printStackTrace();
                 userInput = getInput(prompt);
+                if (DEBUG) e.printStackTrace();
             }
         } while (!valid);
     }

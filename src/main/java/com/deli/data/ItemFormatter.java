@@ -17,6 +17,13 @@ public abstract class ItemFormatter {
             case "topping" ->           "Extra free toppings";
             case "sauce" ->             "Extra sauce";
             case "toasted" ->           "Toasted sandwich";
+            case "sizes" ->             "Modify size";
+            case "breads" ->            "Modify bread";
+            case "meats" ->             "Modify meats";
+            case "cheeses" ->           "Modify cheeses";
+            case "toppings" ->          "Modify free toppings";
+            case "sauces" ->            "Modify sauces";
+            case "extras" ->            "Modify extra addons";
             default ->                  toFormat.substring(0, 1).toUpperCase() + toFormat.substring(1);
         };
     }
