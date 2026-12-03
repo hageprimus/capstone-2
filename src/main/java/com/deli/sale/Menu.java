@@ -10,12 +10,13 @@ import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 public abstract class Menu  {
+    //Track the menu state and current order throughout the class
     private static MenuState state = MenuState.HOME;
     private static Order current = new Order();
 
-    private static final Scanner s = new Scanner(System.in);
+    //STATIC CONSTANTS
+    private static final Scanner SCANNER = new Scanner(System.in);
     private static final boolean DEBUG = true;
-
     //Make these static constants since they're used in 2 methods
     private static final String SIZE_SANDWICH_SELECTION = generatePrompt(DeliData.SIZE_LIST, DeliData.SIZE_SANDWICH_PROMPT);
     private static final String BREAD_SELECTION = generatePrompt(DeliData.BREAD_LIST, DeliData.BREAD_PROMPT);
@@ -32,6 +33,9 @@ public abstract class Menu  {
 
     private Menu(){}
 
+    /**
+     * Runner method to be called in {@link com.deli.Main}.
+     */
     public static void run() {
         //Initialize menu variables
         boolean complete = false;
@@ -97,7 +101,7 @@ public abstract class Menu  {
                             state = MenuState.ORDER;
                         } else {
                             if (command <= current.getOrderSize()) {
-                                modifyItem(current.getItem(command - 1));
+                                modifyOrder(current.getItem(command - 1));
                             } else {
                                 throw new InputMismatchException(DeliData.INVALID_MENU_INPUT);
                             }
@@ -112,6 +116,12 @@ public abstract class Menu  {
         } while (!complete);
     }
 
+    /**
+     * Adds a new {@link Sandwich} to the {@code current} {@link Order}.
+     * All menu fields are automatically populated based on the lists of possible ingredients in {@link DeliData}.
+     * The user must supply a comma-separated input for the parameters stored in {@link HashMap}s inside {@link Sandwich}.
+     * User input is repeated until a valid input is received.
+     */
     private static void addSandwich() {
         //Make new sandwich
         Sandwich newSand = new Sandwich();
@@ -139,6 +149,11 @@ public abstract class Menu  {
         state = MenuState.ORDER;
     }
 
+    /**
+     * Adds a new {@link Side} to the {@code current} {@link Order}.
+     * All menu fields are automatically populated based on the list of possible sides in {@link DeliData}.
+     * User input is repeated until a valid input is received.
+     */
     private static void addSide() {
         //Initialize new side
         Side newSide = new Side();
@@ -159,6 +174,11 @@ public abstract class Menu  {
         state = MenuState.ORDER;
     }
 
+    /**
+     * Adds a new {@link Drink} to the {@code current} {@link Order}.
+     * All menu fields are automatically populated based on the list of possible drinks and their sizes in {@link DeliData}.
+     * User input is repeated until a valid input is received.
+     */
     private static void addDrink() {
         //Make new drink
         Drink newDrink = new Drink();
@@ -175,7 +195,14 @@ public abstract class Menu  {
         state = MenuState.ORDER;
     }
 
-    private static void modifyItem(Item i) {
+    /**
+     * Allows the user to modify their {@code current} {@link Order}.
+     * If the item chosen to be modified is a {@link Sandwich}, then the user is sent to a lower level method {@link modifySandwich} to continue that process.
+     * Non-{@link Sandwich} {@link Item}s cannot have their internal parameters modified here - the user must delete and re-create the {@link Item} in order to give it new parameters.
+     * User input is repeated until a valid input is received.
+     * @param i The Item to modify inside the {@code current} {@link Order}.
+     */
+    private static void modifyOrder(Item i) {
         boolean remove = !(i instanceof Sandwich);
         //Partial sub-menu for handling sandwiches specifically
         if (i instanceof Sandwich) {
@@ -215,6 +242,13 @@ public abstract class Menu  {
         }
     }
 
+    /**
+     * Allows the user to modify the given {@link Sandwich}.
+     * The user is allowed to redefine any of the parameters of the given {@link Sandwich},
+     * though all ingredient flags must be changed one by one instead of via a comma-separated input.
+     * User input is repeated until a valid input is received.
+     * @param s The {@link Sandwich} to modify.
+     */
     private static void modifySandwich(Sandwich s) {
         //Initial variables
         String category = "";
@@ -289,6 +323,13 @@ public abstract class Menu  {
         }
     }
 
+    /**
+     * Simulate checking out the current {@link Order}.
+     * As this project is merely a proof-of-concept, no actual transaction behavior is implemented.
+     * The user is prompted to either confirm or cancel the order, and if the order is confirmed, a {@link Receipt} is printed using that class's corresponding method.
+     * See the {@link Receipt} class for further documentation of that process.
+     * User input is repeated until a valid input is received.
+     */
     private static void checkout() {
         current.display(false, true);
         boolean valid = false;
@@ -312,8 +353,17 @@ public abstract class Menu  {
         } while (!valid);
     }
 
-    private static String generatePrompt(String[] itemNames, String initialPrompt) {
-        StringBuilder output = new StringBuilder(initialPrompt + "\n");
+    /**
+     * Generates a menu prompt given a list of items to display on the menu, and a given prompt for the user.
+     * Populating the menus in this manner allows for easy modification of the parameters of the deli,
+     * as well as allowing for creating new menus in the system without needing to manually define a menu tree display every single time.
+     * @param itemNames The list of items to display.
+     *                  These item lists should be stored in {@link DeliData} and referenced through that class as static constants.
+     * @param prompt The prompt for the user. This is always displayed first,
+*                    and should also be stored in {@link DeliData} and referenced through that class as a static constant.
+     */
+    private static String generatePrompt(String[] itemNames, String prompt) {
+        StringBuilder output = new StringBuilder(prompt + "\n");
         for (var i = 0; i < itemNames.length; i++) {
             String toAppend = ItemFormatter.format(itemNames[i]);
             output.append(i+1).append(" - ").append(toAppend).append("\n");
@@ -321,6 +371,21 @@ public abstract class Menu  {
         return output.toString();
     }
 
+    /**
+     * Modifies the parameter of a given {@link Item} through an anonymous method reference.
+     * The user is prompted with a list of options as created by the above method {@code generatePrompt},
+     * and their input is matched to the correct parameter in the list of names being used from {@link DeliData}.
+     * User input is repeated until a valid input is received.
+     * @param i The {@link Item} to modify the parameter of.
+     *          While this field is unused in the method body, it is required for the method reference used by {@link Consumer} to work correctly.
+     * @param prompt The prompt for the user. This is always displayed first,
+     *                      and should also be stored in {@link DeliData} and referenced through that class as a static constant.
+     * @param itemNames The list of items to display.
+     *                  These item lists should be stored in {@link DeliData} and referenced through that class as static constants.
+     * @param field The actual parameter to modify in the given {@link Item}, passed as an anonymous method reference.
+     *              In this way, this method can be reused to apply parameters to any item, as long as the parameter is a {@link String}.
+     *
+     */
     private static void addItemParameter(Item i, String prompt, String error, String[] itemNames, Consumer<String> field) {
         boolean valid = false;
         do {
@@ -340,6 +405,24 @@ public abstract class Menu  {
         } while (!valid);
     }
 
+    /**
+     * Modifies the given parameter of a given {@link Sandwich}. This method is specifically for the parameters
+     * stored in the ingredient {@link HashMap}s inside {@link Sandwich}, and thus they cannot use {@code addItemParameter} as the destination value is not a {@link String},
+     * but a {@link String} and {@link Boolean} tuple.
+     * The user is prompted with a list of options as created by the above method {@code generatePrompt},
+     * and their input is matched to the correct parameter in the list of names being used from {@link DeliData}.
+     * User input is repeated until a valid input is received. The user must input a comma separated list of arguments.
+     * @param s The {@link Sandwich} to modify the parameter of.
+     * @param prompt The prompt for the user. This is always displayed first,
+     *                      and should also be stored in {@link DeliData} and referenced through that class as a static constant.
+     * @param itemType The name of the {@code HashMap} to modify inside the given {@code Sandwich}, passed as a {@code String}. The argument here should always match the type of
+     *                 {@code "meats"}, {@code "cheeses"}, {@code "toppings"}, {@code "sauces"}, or {@code "extras"}, or else an {@code IllegalStateException} will be thrown.
+     *                 In this way, this method can be reused to apply parameters to any item, as long as the parameter is a {@link String}.
+     * @param itemNames The list of items to display.
+     *                  These item lists should be stored in {@link DeliData} and referenced through that class as static constants.
+     *
+     *
+     */
     private static void addListOfSandwichItems(Sandwich s, String prompt, String itemType, String[] itemNames) {
         String userInput = getInput(prompt);
         boolean valid = false;
@@ -375,13 +458,20 @@ public abstract class Menu  {
         } while (!valid);
     }
 
+    /**
+     * Prints an exit message to the console and automatically closes the {@link Scanner} object used for user input.
+     */
     private static void exit() {
         System.out.println(DeliData.EXIT_MENU);
-        s.close();
+        SCANNER.close();
     }
 
-    private static String getInput(String display) {
-        System.out.println(display);
-        return s.nextLine().trim();
+    /**
+     * Helper method to retrieve input from the {@link Scanner} while displaying a user prompt.
+     * @param prompt The prompt to display to the user before they give their input.
+     */
+    private static String getInput(String prompt) {
+        System.out.println(prompt);
+        return SCANNER.nextLine().trim();
     }
 }
