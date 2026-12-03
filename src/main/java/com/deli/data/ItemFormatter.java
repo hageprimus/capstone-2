@@ -14,6 +14,7 @@ public abstract class ItemFormatter {
             case "vinaigrette" ->       "Red wine vinaigrette";
             case "pepper" ->            "Bell pepper";
             case "whiz" ->              "Cheese whiz";
+            case "jalapeno" ->          "Jalapeño";
             case "meat" ->              "Extra meat";
             case "cheese" ->            "Extra cheese";
             case "topping" ->           "Extra free toppings";
