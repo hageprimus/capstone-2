@@ -167,9 +167,9 @@ public abstract class Menu  {
         addItemParameter(newSide, sideSelection, DeliData.INVALID_SIDE_INPUT, DeliData.SIDE_LIST, newSide::setName);
 
         //Set price if necessary
-        //This is a switch statement to make it easily extendable
         switch (newSide.getName().toLowerCase()) {
             case "chips"    -> newSide.setPrice(BigDecimal.valueOf(DeliData.CHIPS_PRICE));
+            case "fruit"    -> newSide.setPrice(BigDecimal.valueOf(DeliData.FRUIT_PRICE));
             default         -> newSide.setPrice(BigDecimal.ZERO);
         }
 
@@ -188,10 +188,11 @@ public abstract class Menu  {
         Drink newDrink = new Drink();
 
         //Create selection prompts
+        String drinkSelection = generatePrompt(DeliData.DRINK_LIST, DeliData.NAME_DRINK_PROMPT);
         String sizeSelection = generatePrompt(DeliData.SIZE_LIST, DeliData.SIZE_DRINK_PROMPT);
 
         //Add parameter
-        newDrink.setName("Drink " + (current.getItemCount("drink") + 1));
+        addItemParameter(newDrink, drinkSelection, DeliData.INVALID_DRINK_INPUT,  DeliData.DRINK_LIST, newDrink::setName);
         addItemParameter(newDrink, sizeSelection, DeliData.INVALID_SIZE_INPUT, DeliData.SIZE_LIST, newDrink::setSize);
 
         //Add the final drink to our order, then send us back to the order menu

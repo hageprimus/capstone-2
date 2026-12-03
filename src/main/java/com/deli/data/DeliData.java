@@ -61,6 +61,7 @@ public abstract class DeliData {
         }
     }
     public static final double CHIPS_PRICE = 1.50;
+    public static final double FRUIT_PRICE = 2.00;
 
     //INGREDIENT LISTS
     public static final String[] SANDWICH_LIST = {"sizes", "breads", "meats", "cheeses", "toppings", "sauces", "extras"};
@@ -70,6 +71,7 @@ public abstract class DeliData {
     public static final String[] MEAT_LIST = {"steak", "ham", "salami", "beef", "chicken", "bacon"};
     public static final String[] CHEESE_LIST = {"american", "provolone", "cheddar", "swiss", "munster", "pepper jack"};
     public static final String[] TOPPING_LIST = {"lettuce", "tomato", "pepper", "onion", "jalapeno", "cucumber", "pickle", "mushroom", "greens"};
+    public static final String[] DRINK_LIST = {"water", "tea", "coffee", "cola", "orange soda", "root beer"};
     public static final String[] SAUCE_LIST = {"mayo", "mustard", "ketchup", "italian", "thousand", "vinaigrette", "guacamole"};
     public static final String[] EXTRA_LIST = {"meat", "cheese", "topping", "sauce", "toasted"};
     
@@ -106,23 +108,28 @@ public abstract class DeliData {
     public static final String BREAD_PROMPT  = "Please select the bread for your sandwich.";
     public static final String MEAT_PROMPT = """
         Please enter each meat that you would like on your sandwich, as a comma-separated list.
-        Eg: 1, 3, 5
+        EXAMPLE: 1, 3, 5
+        Press ENTER or type "SKIP" to skip adding any of this ingredient category.
         """;
     public static final String CHEESE_PROMPT = """
         Please enter each cheese that you would like on your sandwich, as a comma-separated list.
-        Eg: 1, 3, 5
+        EXAMPLE: 1, 3, 5
+        Press ENTER or type "SKIP" to skip adding any of this ingredient category.
         """;
     public static final String TOPPING_PROMPT = """
         Please enter each free topping that you would like on your sandwich, as a comma-separated list.
-        Eg: 1, 3, 5
+        EXAMPLE: 1, 3, 5
+        Press ENTER or type "SKIP" to skip adding any of this ingredient category.
         """;
     public static final String SAUCE_PROMPT  = """
         Please enter each sauce that you would like on your sandwich, as a comma-separated list.
-        Eg: 1, 3, 5
+        EXAMPLE: 1, 3, 5
+        Press ENTER or type "SKIP" to skip adding any of this ingredient category.
         """;
     public static final String EXTRAS_PROMPT = """
         Please set each extra addon that you would like on your sandwich, as a comma-separated list.
-        Eg: 1, 3, 5
+        EXAMPLE: 1, 3, 5
+        Press ENTER or type "SKIP" to skip adding any of this ingredient category.
         """;
     public static final String SIZE_DRINK_PROMPT = "Please select a size for your drink.";
     public static final String NAME_DRINK_PROMPT  = "Please select what kind of drink you would like.";
@@ -143,10 +150,11 @@ public abstract class DeliData {
 
     //MENU ERRORS
     public static final String INVALID_MENU_INPUT = "Invalid menu input!";
-    public static final String INVALID_SIZE_INPUT = "Please enter a valid size input! [1, 2, or 3]";
-    public static final String INVALID_BREAD_INPUT = "Please enter a valid bread input! [1, 2, 3, or 4]";
+    public static final String INVALID_SIZE_INPUT = "Please enter a valid size input!";
+    public static final String INVALID_BREAD_INPUT = "Please enter a valid bread input!";
     public static final String INVALID_SANDWICH_INPUT = "Please enter ingredient numbers separated with commas!";
     public static final String INVALID_SIDE_INPUT = "Please enter a valid side input!";
+    public static final String INVALID_DRINK_INPUT = "Please enter a valid drink input!";
     public static final String CANCEL_ORDER_PROMPT = "Order has been cancelled and all items have been cleared.";
     public static final String EMPTY_ORDER_PROMPT = "No items currently in order.";
 
