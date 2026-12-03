@@ -9,7 +9,6 @@ deli offerings if necessary.
 * Self-populating menu interface based on shared food data
 * Allows the user extensive customization of their preferred order
 * Can output a well-formatted receipt file containing order data
-* Can save an order in-progress and resume it at a later point (NOT IMPLEMENTED)
 
 ## How To Use
 * Clone the project and run LedgerApp with a compatible Java runtime.
