@@ -172,7 +172,7 @@ public abstract class Menu  {
         String[] sigList = DeliData.SIGNATURE_LIST;
         StringBuilder output = new StringBuilder(DeliData.SIGNATURE_PROMPT + "\n");
         for (var i = 0; i < sigList.length; i++) {
-            Sandwich temp = getSignatureSandwich(sigList[i]);
+            Sandwich temp = createSignatureSandwich(sigList[i]);
             output.append(i+1).append(" - ").append(temp).append("\n");
         }
         String signatureSelection = output.toString();
@@ -186,7 +186,7 @@ public abstract class Menu  {
                     if (Integer.parseInt(userInput.trim())-1 == j) {
                         validSand = true;
                         sandType = sigList[j];
-                        newSand = getSignatureSandwich(sigList[j]);
+                        newSand = createSignatureSandwich(sigList[j]);
                         break;
                     }
                 }
@@ -229,7 +229,7 @@ public abstract class Menu  {
      * Helper method for creating a new signature {@link Sandwich} based on the given {@link String} type.
      * @param type The type of signature {@link Sandwich} to create. Throws an exception if the type is not found in the list.
      */
-    private static Sandwich getSignatureSandwich(String type) {
+    private static Sandwich createSignatureSandwich(String type) {
         return switch (type) {
             case "blt" ->            new BLT();
             case "cheesesteak" ->    new Cheesesteak();

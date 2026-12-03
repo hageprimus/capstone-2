@@ -117,7 +117,6 @@ public class Sandwich extends Item {
         extras.replace(itemName, flag);
     }
     //endregion
-
     /**
      * Helper method to flag a signature {@code Sandwich} as modified by a customer.
      */
