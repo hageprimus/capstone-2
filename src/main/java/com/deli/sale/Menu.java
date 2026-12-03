@@ -94,21 +94,25 @@ public abstract class Menu  {
                 case DRINK -> addDrink();
                 case MODIFY -> {
                     current.display(true, true);
-                    userInput = getInput(DeliData.MODIFY_MENU);
-                    try {
-                        command = Integer.parseInt(userInput);
-                        if (command == 0) {
-                            state = MenuState.ORDER;
-                        } else {
-                            if (command <= current.getOrderSize()) {
-                                modifyOrder(current.getItem(command - 1));
+                    if (current.getOrderSize() > 0) {
+                        userInput = getInput(DeliData.MODIFY_MENU);
+                        try {
+                            command = Integer.parseInt(userInput);
+                            if (command == 0) {
+                                state = MenuState.ORDER;
                             } else {
-                                throw new InputMismatchException(DeliData.INVALID_MENU_INPUT);
+                                if (command <= current.getOrderSize()) {
+                                    modifyOrder(current.getItem(command - 1));
+                                } else {
+                                    throw new InputMismatchException(DeliData.INVALID_MENU_INPUT);
+                                }
                             }
+                        } catch (Exception e) {
+                            System.out.println(DeliData.INVALID_MENU_INPUT);
+                            if (DEBUG) e.printStackTrace();
                         }
-                    } catch (Exception e) {
-                        System.out.println(DeliData.INVALID_MENU_INPUT);
-                        if (DEBUG) e.printStackTrace();
+                    } else {
+                        state = MenuState.ORDER;
                     }
                 }
                 case CHECKOUT -> checkout();
