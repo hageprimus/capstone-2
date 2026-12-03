@@ -42,7 +42,6 @@ public abstract class Item implements Comparable<Item> {
         return priority;
     }
     //endregion
-
     /**
      * All {@link Item}s should implement this method in order to have a way to generate their price data.
      * @return Should be a class-specific implementation that sums all necessary data to calculate the price of the item.

@@ -167,7 +167,7 @@ public abstract class DeliData {
     public static final String EMPTY_ORDER_PROMPT = "No items currently in order.";
 
     //OUTPUT
-    public static final String OUTPUT_PATH = "src/main/resources/";
+    public static final String OUTPUT_PATH = "src/main/receipts/";
     public static final String OUTPUT_SUCCESS = "Receipt printed successfully!";
     public static final String OUTPUT_FAILED = "An error has occurred when attempting to print your receipt. Please try again.";
 }
