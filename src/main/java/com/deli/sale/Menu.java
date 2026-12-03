@@ -336,11 +336,13 @@ public abstract class Menu  {
         do {
             String userInput = getInput(DeliData.CHECKOUT_MENU);
             try {
-                if (Integer.parseInt(userInput) == 1) {
-                    Receipt.writeOrder(current);
-                    System.out.println(DeliData.OUTPUT_SUCCESS);
+                switch (Integer.parseInt(userInput)) {
+                    case 1 -> {
+                        Receipt.writeOrder(current);
+                        System.out.println(DeliData.OUTPUT_SUCCESS);
+                    }
+                    case 2 -> current = new Order();
                 }
-                current = new Order();
                 state = MenuState.ORDER;
                 valid = true;
             } catch (IOException e) {
@@ -411,7 +413,7 @@ public abstract class Menu  {
      * but a {@link String} and {@link Boolean} tuple.
      * The user is prompted with a list of options as created by the above method {@code generatePrompt},
      * and their input is matched to the correct parameter in the list of names being used from {@link DeliData}.
-     * User input is repeated until a valid input is received. The user must input a comma separated list of arguments.
+     * User input is repeated until a valid input is received. The user must input a comma-separated list of arguments.
      * @param s The {@link Sandwich} to modify the parameter of.
      * @param prompt The prompt for the user. This is always displayed first,
      *                      and should also be stored in {@link DeliData} and referenced through that class as a static constant.
@@ -420,8 +422,6 @@ public abstract class Menu  {
      *                 In this way, this method can be reused to apply parameters to any item, as long as the parameter is a {@link String}.
      * @param itemNames The list of items to display.
      *                  These item lists should be stored in {@link DeliData} and referenced through that class as static constants.
-     *
-     *
      */
     private static void addListOfSandwichItems(Sandwich s, String prompt, String itemType, String[] itemNames) {
         String userInput = getInput(prompt);

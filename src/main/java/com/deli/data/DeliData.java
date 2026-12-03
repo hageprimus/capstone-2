@@ -75,52 +75,82 @@ public abstract class DeliData {
     
     //MENU DISPLAY
     public static final String MAIN_MENU =  """
-            1 - create new order
+            1 - Create a new order.
             0 - EXIT
             """;
     public static final String ORDER_MENU = """
-            1 - display order
-            2 - add sandwich
-            3 - add side item
-            4 - add drink
-            5 - modify existing item
-            6 - checkout
-            7 - cancel order
+            1 - Display the current order.
+            2 - Add a sandwich.
+            3 - Add a side item.
+            4 - Add a drink.
+            5 - Modify an item in the current order.
+            6 - Check out the current order.
+            7 - Cancel the current order.
             0 - EXIT
             """;
     public static final String MODIFY_MENU = """
             Enter the index of the item you would like to modify or remove.
             Press 0 to return to the order menu.
             """;
-    public static final String CHECKOUT_MENU = "time to eat";
-    public static final String EXIT_MENU = "i am devastated to hear this goodbye everybody";
+    public static final String CHECKOUT_MENU = """
+            1 - Confirm the displayed order.
+            2 - Cancel the displayed order and start a new one.
+            0 - Return to the order menu.
+            """;
+    public static final String EXIT_MENU = """
+            Thank you for your patronage!
+            """;
     
     //MENU PROMPTS
-    public static final String SIZE_SANDWICH_PROMPT = "how big";
-    public static final String BREAD_PROMPT  = "bread";
-    public static final String MEAT_PROMPT = "meat";
-    public static final String CHEESE_PROMPT = "cheese";
-    public static final String TOPPING_PROMPT = "topping";
-    public static final String SAUCE_PROMPT  = "sauce";
-    public static final String EXTRAS_PROMPT = "extras";
-    public static final String SIZE_DRINK_PROMPT = "";
-    public static final String NAME_DRINK_PROMPT  = "";
-    public static final String SIDE_PROMPT  = "";
-    public static final String REMOVE_ITEM_PROMPT = "press y/n to remove the displayed item";
-    public static final String REMOVE_SANDWICH_PROMPT = "1 to modify the sandwich 2 to just remove it";
-    public static final String MODIFY_SANDWICH_PROMPT = "pick which part of the sandwich to modify";
-    public static final String MODIFY_INGREDIENT_PROMPT = "pick which ingredient to change";
+    public static final String SIZE_SANDWICH_PROMPT = "Please select a size for your sandwich.";
+    public static final String BREAD_PROMPT  = "Please select the bread for your sandwich.";
+    public static final String MEAT_PROMPT = """
+        Please enter each meat that you would like on your sandwich, as a comma-separated list.
+        Eg: 1, 3, 5
+        """;
+    public static final String CHEESE_PROMPT = """
+        Please enter each cheese that you would like on your sandwich, as a comma-separated list.
+        Eg: 1, 3, 5
+        """;
+    public static final String TOPPING_PROMPT = """
+        Please enter each free topping that you would like on your sandwich, as a comma-separated list.
+        Eg: 1, 3, 5
+        """;
+    public static final String SAUCE_PROMPT  = """
+        Please enter each sauce that you would like on your sandwich, as a comma-separated list.
+        Eg: 1, 3, 5
+        """;
+    public static final String EXTRAS_PROMPT = """
+        Please set each extra addon that you would like on your sandwich, as a comma-separated list.
+        Eg: 1, 3, 5
+        """;
+    public static final String SIZE_DRINK_PROMPT = "Please select a size for your drink.";
+    public static final String NAME_DRINK_PROMPT  = "Please select what kind of drink you would like.";
+    public static final String SIDE_PROMPT  = """
+        Please select which side you would like to add. Some sides incur an additional cost.
+        """;
+    public static final String REMOVE_ITEM_PROMPT = """
+        Press Y to remove the displayed item from the order.
+        Press N to return to the previous menu.
+        """;
+    public static final String REMOVE_SANDWICH_PROMPT = """
+        Press 1 to modify the actual components of the displayed sandwich.
+        Press 2 to simply remove the entire sandwich from the order.
+        Press 0 to return to the previous menu.
+        """;
+    public static final String MODIFY_SANDWICH_PROMPT = "Please select which component of the sandwich to modify.";
+    public static final String MODIFY_INGREDIENT_PROMPT = "Please select which specific ingredient or addon to remove from the sandwich.";
 
     //MENU ERRORS
     public static final String INVALID_MENU_INPUT = "Invalid menu input!";
-    public static final String INVALID_SIZE_INPUT = "Please enter a valid size input!";
-    public static final String INVALID_BREAD_INPUT = "pick right bread";
+    public static final String INVALID_SIZE_INPUT = "Please enter a valid size input! [1, 2, or 3]";
+    public static final String INVALID_BREAD_INPUT = "Please enter a valid bread input! [1, 2, 3, or 4]";
     public static final String INVALID_SANDWICH_INPUT = "Please enter ingredient numbers separated with commas!";
-    public static final String INVALID_SIDE_INPUT = "that's not chips";
-    public static final String CANCEL_ORDER_PROMPT = "ok damn";
+    public static final String INVALID_SIDE_INPUT = "Please enter a valid side input!";
+    public static final String CANCEL_ORDER_PROMPT = "Order has been cancelled and all items have been cleared.";
     public static final String EMPTY_ORDER_PROMPT = "No items currently in order.";
 
     //OUTPUT
-    public static final String OUTPUT_SUCCESS = "receipt printed";
-    public static final String OUTPUT_FAILED = "oops";
+    public static final String OUTPUT_SUCCESS = "Receipt printed successfully!";
+    public static final String OUTPUT_FAILED = "An error has occurred when attempting to print your receipt. Please try again.";
 }
