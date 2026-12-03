@@ -8,6 +8,7 @@ public abstract class ItemFormatter {
         return switch (toFormat) {
             case "beef" ->              "Roast beef";
             case "mayo" ->              "Mayonnaise";
+            case "greens" ->            "Bitter greens";
             case "italian" ->           "Italian dressing";
             case "thousand" ->          "Thousand island dressing";
             case "vinaigrette" ->       "Red wine vinaigrette";

@@ -65,12 +65,12 @@ public abstract class DeliData {
     //INGREDIENT LISTS
     public static final String[] SANDWICH_LIST = {"sizes", "breads", "meats", "cheeses", "toppings", "sauces", "extras"};
     public static final String[] SIZE_LIST = {"small", "medium", "large"};
-    public static final String[] SIDE_LIST = {"chips", "au jus", "salsa"};
-    public static final String[] BREAD_LIST = {"white", "wheat", "rye", "wrap"};
+    public static final String[] SIDE_LIST = {"chips", "fruit", "au jus", "salsa"};
+    public static final String[] BREAD_LIST = {"white", "wheat", "rye", "sourdough", "wrap"};
     public static final String[] MEAT_LIST = {"steak", "ham", "salami", "beef", "chicken", "bacon"};
-    public static final String[] CHEESE_LIST = {"american", "provolone", "cheddar", "swiss"};
-    public static final String[] TOPPING_LIST = {"lettuce", "pepper", "onion", "tomato", "jalapeno", "cucumber", "pickle", "guacamole", "mushroom"};
-    public static final String[] SAUCE_LIST = {"mayo", "mustard", "ketchup", "italian", "thousand", "vinaigrette"};
+    public static final String[] CHEESE_LIST = {"american", "provolone", "cheddar", "swiss", "munster", "pepper jack"};
+    public static final String[] TOPPING_LIST = {"lettuce", "tomato", "pepper", "onion", "jalapeno", "cucumber", "pickle", "mushroom", "greens"};
+    public static final String[] SAUCE_LIST = {"mayo", "mustard", "ketchup", "italian", "thousand", "vinaigrette", "guacamole"};
     public static final String[] EXTRA_LIST = {"meat", "cheese", "topping", "sauce", "toasted"};
     
     //MENU DISPLAY
