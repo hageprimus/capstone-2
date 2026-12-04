@@ -1,0 +1,16 @@
+Large Sandwich
+	Sourdough
+	Bacon, Chicken
+		$6.00
+	Swiss
+		$2.25
+	Onion, Jalapeno
+	Mayonnaise
+	Extra meat: $1.50
+	Extra cheese: $0.90
+	Toasted sandwich
+	TOTAL SANDWICH PRICE: $19.15
+Chips: $1.50
+Large Orange soda: $3.00
+
+TOTAL ORDER PRICE: $23.65
