@@ -165,11 +165,11 @@ public class Sandwich extends Item {
      */
     public BigDecimal getMeatPrice() {
         DeliData.SandwichPrices value = DeliData.SandwichPrices.valueOf(getSize().toUpperCase());
-        return BigDecimal.valueOf(meats.keySet().stream().filter(meats::get).count()).multiply(BigDecimal.valueOf(value.getMeat()));
+        return BigDecimal.valueOf(getMeatCount()).multiply(BigDecimal.valueOf(value.getMeat()));
     }
     public BigDecimal getCheesePrice() {
         DeliData.SandwichPrices value = DeliData.SandwichPrices.valueOf(getSize().toUpperCase());
-        return BigDecimal.valueOf(cheeses.keySet().stream().filter(cheeses::get).count()).multiply(BigDecimal.valueOf(value.getCheese()));
+        return BigDecimal.valueOf(getCheeseCount()).multiply(BigDecimal.valueOf(value.getCheese()));
     }
     public BigDecimal getExtraPrice(String type, Supplier<Double> price) {
         return getExtra(type) ? (BigDecimal.valueOf(price.get())) : BigDecimal.ZERO;
